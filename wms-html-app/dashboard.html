@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - WMS Bệnh Viện</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="app-title">WMS Bệnh Viện</h1>
+            </div>
+            <nav class="header-nav">
+                <a href="dashboard.html">Thiết Bị</a>
+                <a href="supplies.html">Vật Tư & Kho</a>
+                <a href="maintenance.html">Bảo Trì</a>
+                <a href="requests.html">Yêu Cầu</a>
+                <a href="reports.html">Báo Cáo</a>
+                <a href="#" class="btn-logout" onclick="logout()">Đăng Xuất</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Trang Chủ</h2>
+                <p>Tổng quan hệ thống quản lý thiết bị y tế</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #e3f2fd;">🔧</div>
+                    <h3>24</h3>
+                    <p>Tổng Thiết Bị</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #f3e5f5;">📦</div>
+                    <h3>156</h3>
+                    <p>Vật Tư Kho</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #fff3e0;">🔄</div>
+                    <h3>5</h3>
+                    <p>Bảo Trì Hôm Nay</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #f1f8e9;">📋</div>
+                    <h3>8</h3>
+                    <p>Yêu Cầu Đợi Xử Lý</p>
+                </div>
+            </div>
+
+            <!-- Recent Equipment -->
+            <section class="dashboard-section">
+                <h3>Thiết Bị Gần Đây</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tên Thiết Bị</th>
+                            <th>Số Sê-ri</th>
+                            <th>Vị Trí</th>
+                            <th>Trạng Thái</th>
+                            <th>Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Máy Siêu Âm A</td>
+                            <td>USM-001</td>
+                            <td>Phòng Khám 101</td>
+                            <td><span class="badge badge-success">Hoạt Động</span></td>
+                            <td><a href="equipment.html" class="btn-link">Chi Tiết</a></td>
+                        </tr>
+                        <tr>
+                            <td>Máy X-Quang</td>
+                            <td>XRA-001</td>
+                            <td>Phòng X-Quang</td>
+                            <td><span class="badge badge-warning">Cần Bảo Trì</span></td>
+                            <td><a href="equipment.html" class="btn-link">Chi Tiết</a></td>
+                        </tr>
+                        <tr>
+                            <td>Máy CT Scan</td>
+                            <td>CTS-001</td>
+                            <td>Phòng CT</td>
+                            <td><span class="badge badge-success">Hoạt Động</span></td>
+                            <td><a href="equipment.html" class="btn-link">Chi Tiết</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Navigation Cards -->
+            <section class="dashboard-section">
+                <h3>Chức Năng Chính</h3>
+                <div class="function-grid">
+                    <a href="equipment.html" class="function-card">
+                        <div class="function-icon">🔧</div>
+                        <h4>Quản Lý Thiết Bị</h4>
+                        <p>Xem và quản lý tất cả thiết bị y tế</p>
+                    </a>
+                    <a href="supplies.html" class="function-card">
+                        <div class="function-icon">📦</div>
+                        <h4>Vật Tư & Kho</h4>
+                        <p>Quản lý vật tư tiêu hao, tồn kho</p>
+                    </a>
+                    <a href="maintenance.html" class="function-card">
+                        <div class="function-icon">🔄</div>
+                        <h4>Bảo Trì & Sửa Chữa</h4>
+                        <p>Lên kế hoạch, theo dõi bảo trì</p>
+                    </a>
+                    <a href="requests.html" class="function-card">
+                        <div class="function-icon">📋</div>
+                        <h4>Yêu Cầu</h4>
+                        <p>Quản lý yêu cầu cấp phát và sửa chữa</p>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

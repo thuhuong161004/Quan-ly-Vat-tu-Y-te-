@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Yêu Cầu - WMS Bệnh Viện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <header class="top-nav">
+      <div class="top-nav-container">
+        <a href="dashboard.html" class="top-nav-logo">
+          <div class="top-nav-logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <span>WMS Bệnh Viện</span>
+        </a>
+
+        <nav class="top-nav-menu">
+          <a href="equipment.html" class="top-nav-item">Thiết Bị</a>
+          <a href="supplies.html" class="top-nav-item">Vật Tư & Kho</a>
+          <a href="maintenance.html" class="top-nav-item">Bảo Trì</a>
+          <a href="requests.html" class="top-nav-item active">Yêu Cầu</a>
+          <a href="reports.html" class="top-nav-item">Báo Cáo</a>
+        </nav>
+
+        <div class="top-nav-right">
+          <input type="text" placeholder="Tìm kiếm..." class="form-input">
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <nav class="breadcrumb">
+            <a href="dashboard.html">Trang Chủ</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="requests.html">Yêu Cầu</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current" id="breadcrumb-title">Yêu Cầu</span>
+          </nav>
+          <h1 id="page-title">Chi Tiết Yêu Cầu</h1>
+          <p class="text-muted">Thông tin chi tiết yêu cầu và trạng thái xử lý.</p>
+        </div>
+        <button class="btn btn-secondary" onclick="window.history.back()">Quay Lại</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="detail-title">Yêu Cầu</h3>
+          </div>
+          <div class="card-content space-y-4">
+            <div class="detail-row"><span class="detail-label">Loại yêu cầu</span><span id="detail-type" class="detail-value">Cấp Phát</span></div>
+            <div class="detail-row"><span class="detail-label">Mã yêu cầu</span><span id="detail-id" class="detail-value">AR001</span></div>
+            <div class="detail-row"><span class="detail-label">Trạng thái</span><span id="detail-status"></span></div>
+            <div class="detail-row"><span class="detail-label">Ưu tiên</span><span id="detail-priority"></span></div>
+            <div class="detail-row"><span class="detail-label">Ngày tạo yêu cầu</span><span id="detail-date" class="detail-value">2024-03-11</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Thông Tin Người Yêu Cầu</h3>
+          </div>
+          <div class="card-content space-y-4">
+            <div class="detail-row"><span class="detail-label">Tên người yêu cầu</span><span id="detail-requester" class="detail-value">Nguyễn Văn An</span></div>
+            <div class="detail-row"><span class="detail-label">Phòng ban</span><span id="detail-department" class="detail-value">Khoa Nội</span></div>
+            <div class="detail-row"><span class="detail-label">ID người yêu cầu</span><span id="detail-requester-id" class="detail-value">4</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="asset-card-title">Chi Tiết Tài Sản</h3>
+          </div>
+          <div class="card-content space-y-4">
+            <div class="detail-row"><span class="detail-label" id="asset-label">Tên tài sản</span><span id="detail-asset-name" class="detail-value">Máy Theo Dõi Bệnh Nhân</span></div>
+            <div class="detail-row"><span class="detail-label" id="asset-second-label">Số lượng</span><span id="detail-asset-second" class="detail-value">2</span></div>
+            <div class="detail-row"><span class="detail-label">Mã thiết bị</span><span id="detail-asset-id" class="detail-value">EQ004</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Lý Do / Mô Tả</h3>
+          </div>
+          <div class="card-content">
+            <p id="detail-reason" class="text-muted">Cần trang bị thêm cho phòng khám.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© Bệnh viện Đa khoa khu vực miền núi phía Bắc Quảng Nam</p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const typeLabels = {
+      allocation: 'Cấp Phát',
+      repair: 'Sửa Chữa'
+    };
+
+    function getRequestById(id) {
+      return mockAllocationRequests.find(req => req.id === id) || mockRepairRequests.find(req => req.id === id);
+    }
+
+    function getRequestType(id) {
+      if (id.startsWith('AR')) return 'allocation';
+      if (id.startsWith('RR')) return 'repair';
+      return 'allocation';
+    }
+
+    function populateRequestDetail(request) {
+      const requestType = getRequestType(request.id);
+      const requestLabel = typeLabels[requestType] || 'Yêu Cầu';
+      const description = requestType === 'allocation' ? request.reason : request.description;
+      const secondLabel = requestType === 'allocation' ? 'Số lượng' : 'Mức độ';
+      const secondValue = requestType === 'allocation'
+        ? request.quantity
+        : app.getBadgeHtml(priorityConfig, request.severity);
+
+      document.getElementById('breadcrumb-title').textContent = `${requestLabel} / ${request.id}`;
+      document.getElementById('page-title').textContent = `Yêu Cầu ${request.id}`;
+      document.getElementById('detail-title').textContent = `Yêu Cầu ${request.id}`;
+      document.getElementById('detail-type').textContent = requestLabel;
+      document.getElementById('detail-id').textContent = request.id;
+      document.getElementById('detail-status').innerHTML = app.getBadgeHtml(requestStatusConfig, request.status);
+      document.getElementById('detail-priority').innerHTML = requestType === 'allocation'
+        ? app.getBadgeHtml(priorityConfig, request.priority)
+        : app.getBadgeHtml(priorityConfig, request.severity);
+      document.getElementById('detail-date').textContent = app.formatDate(requestType === 'allocation' ? request.createdDate : request.reportedDate);
+      document.getElementById('detail-requester').textContent = request.requesterName;
+      document.getElementById('detail-department').textContent = request.department;
+      document.getElementById('detail-requester-id').textContent = request.requesterId;
+      document.getElementById('asset-label').textContent = requestType === 'allocation' ? 'Tên tài sản' : 'Tên thiết bị';
+      document.getElementById('detail-asset-name').textContent = requestType === 'allocation' ? request.assetName : request.equipmentName;
+      document.getElementById('detail-asset-id').textContent = requestType === 'allocation' ? request.assetId : request.equipmentId;
+      document.getElementById('asset-second-label').textContent = secondLabel;
+      document.getElementById('detail-asset-second').innerHTML = secondValue;
+      document.getElementById('detail-reason').textContent = description;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const request = getRequestById(id);
+
+      if (!request) {
+        window.location.href = 'requests.html';
+        return;
+      }
+
+      populateRequestDetail(request);
+    });
+  </script>
+</body>
+</html>

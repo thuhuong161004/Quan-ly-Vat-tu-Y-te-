@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yêu Cầu Cấp Phát - MedEquip Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">M</div>
+        <span class="sidebar-title">MedEquip Pro</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Menu Chính</div>
+          <a href="dashboard.html" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            <span class="nav-text">Tổng Quan</span>
+          </a>
+          <a href="equipment.html" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+            <span class="nav-text">Thiết Bị Y Tế</span>
+          </a>
+          <a href="supplies.html" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <span class="nav-text">Vật Tư & Kho</span>
+          </a>
+          <a href="maintenance.html" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span class="nav-text">Bảo Trì</span>
+          </a>
+          <a href="requests.html" class="nav-item active">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-text">Yêu Cầu</span>
+          </a>
+          <a href="reports.html" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span class="nav-text">Báo Cáo</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-menu" onclick="toggleUserDropdown()">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">Quản trị viên</div>
+          </div>
+        </div>
+        <div class="dropdown-menu" id="userDropdown">
+          <a href="profile.html" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Hồ Sơ
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item" onclick="logout()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            Đăng Xuất
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container space-y-6">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb">
+          <a href="dashboard.html">Trang Chủ</a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="requests.html">Yêu Cầu</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current">Cấp Phát</span>
+        </nav>
+
+        <div class="page-header">
+          <h1>Yêu Cầu Cấp Phát</h1>
+          <button class="btn btn-primary" onclick="openAddModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Tạo Yêu Cầu
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="card">
+          <div class="card-content">
+            <div class="flex flex-col gap-4">
+              <div class="flex gap-4" style="flex-wrap: wrap;">
+                <div class="input-group" style="flex: 1; min-width: 250px;">
+                  <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" class="form-input" id="searchInput" placeholder="Tìm kiếm theo mã, tên tài sản, người gửi..." oninput="filterRequests()">
+                </div>
+                <select class="form-select" id="statusFilter" style="width: 180px;" onchange="filterRequests()">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="pending">Chờ Xử Lý</option>
+                  <option value="approved">Được Phê Duyệt</option>
+                  <option value="rejected">Từ Chối</option>
+                  <option value="completed">Hoàn Thành</option>
+                </select>
+                <select class="form-select" id="priorityFilter" style="width: 180px;" onchange="filterRequests()">
+                  <option value="">Tất cả mức độ</option>
+                  <option value="low">Thấp</option>
+                  <option value="normal">Bình Thường</option>
+                  <option value="high">Cao</option>
+                  <option value="urgent">Khẩn Cấp</option>
+                </select>
+                <select class="form-select" id="typeFilter" style="width: 180px;" onchange="filterRequests()">
+                  <option value="">Tất cả loại</option>
+                  <option value="equipment">Thiết Bị</option>
+                  <option value="supplies">Vật Tư</option>
+                </select>
+              </div>
+              <div class="filter-tags" id="activeFilters"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Danh Sách Yêu Cầu Cấp Phát (<span id="requestCount">0</span>)</h3>
+          </div>
+          <div class="card-content">
+            <div class="table-container">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Mã Yêu Cầu</th>
+                    <th>Người Gửi</th>
+                    <th>Tài Sản</th>
+                    <th>Số Lượng</th>
+                    <th>Ưu Tiên</th>
+                    <th>Ngày Tạo</th>
+                    <th>Trạng Thái</th>
+                    <th class="text-right">Hành Động</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsTable">
+                  <!-- Will be populated by JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="empty-state hidden" id="emptyState">
+              <div class="empty-state-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <h3 class="empty-state-title">Không có yêu cầu cấp phát</h3>
+              <p class="empty-state-description">Chưa có yêu cầu nào phù hợp với bộ lọc</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Request Modal -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Tạo Yêu Cầu Cấp Phát</h3>
+        <button class="modal-close" onclick="closeAddModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="addRequestForm">
+          <div class="form-group">
+            <label class="form-label">Loại Tài Sản *</label>
+            <select class="form-select" id="assetType" required onchange="updateAssetOptions()">
+              <option value="">Chọn loại tài sản</option>
+              <option value="equipment">Thiết Bị</option>
+              <option value="supplies">Vật Tư</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tên Tài Sản *</label>
+            <select class="form-select" id="assetName" required>
+              <option value="">Chọn tài sản</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số Lượng *</label>
+            <input type="number" class="form-input" id="quantity" min="1" value="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mức Độ Ưu Tiên *</label>
+            <select class="form-select" id="priority" required>
+              <option value="low">Thấp</option>
+              <option value="normal" selected>Bình Thường</option>
+              <option value="high">Cao</option>
+              <option value="urgent">Khẩn Cấp</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ngày Cần *</label>
+            <input type="date" class="form-input" id="expectedDate" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lý Do *</label>
+            <textarea class="form-textarea" id="reason" rows="3" placeholder="Nhập lý do yêu cầu..." required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeAddModal()">Hủy</button>
+        <button class="btn btn-primary" onclick="submitRequest()">Gửi Yêu Cầu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process Request Modal -->
+  <div class="modal-overlay" id="processModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Xử Lý Yêu Cầu</h3>
+        <button class="modal-close" onclick="closeProcessModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="space-y-4">
+          <div>
+            <p class="text-xs text-muted">MÃ YÊU CẦU</p>
+            <p class="font-semibold" id="processRequestId"></p>
+          </div>
+          <div>
+            <p class="text-xs text-muted">TÀI SẢN</p>
+            <p id="processAssetName"></p>
+          </div>
+          <div>
+            <p class="text-xs text-muted">SỐ LƯỢNG</p>
+            <p id="processQuantity"></p>
+          </div>
+          <div>
+            <p class="text-xs text-muted">LÝ DO</p>
+            <p id="processReason"></p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ghi Chú Xử Lý</label>
+            <textarea class="form-textarea" id="processNotes" rows="3" placeholder="Nhập ghi chú..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeProcessModal()">Đóng</button>
+        <button class="btn btn-danger" onclick="rejectRequest()">Từ Chối</button>
+        <button class="btn btn-primary" onclick="approveRequest()">Phê Duyệt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentRequests = [];
+    let selectedRequestId = null;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      checkAuth();
+      updateUserInfo();
+      loadRequests();
+      
+      // Set default date
+      const today = new Date();
+      today.setDate(today.getDate() + 7);
+      document.getElementById('expectedDate').value = today.toISOString().split('T')[0];
+    });
+
+    function loadRequests() {
+      currentRequests = [...mockAllocationRequests];
+      renderRequests(currentRequests);
+    }
+
+    function filterRequests() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      const priority = document.getElementById('priorityFilter').value;
+      const type = document.getElementById('typeFilter').value;
+
+      let filtered = mockAllocationRequests.filter(request => {
+        const matchSearch = !search || 
+          request.id.toLowerCase().includes(search) ||
+          request.assetName.toLowerCase().includes(search) ||
+          request.requesterName.toLowerCase().includes(search);
+        const matchStatus = !status || request.status === status;
+        const matchPriority = !priority || request.priority === priority;
+        const matchType = !type || request.assetType === type;
+        
+        return matchSearch && matchStatus && matchPriority && matchType;
+      });
+
+      currentRequests = filtered;
+      renderRequests(filtered);
+      updateActiveFilters();
+    }
+
+    function updateActiveFilters() {
+      const container = document.getElementById('activeFilters');
+      const filters = [];
+      
+      const status = document.getElementById('statusFilter').value;
+      const priority = document.getElementById('priorityFilter').value;
+      const type = document.getElementById('typeFilter').value;
+
+      if (status) {
+        filters.push({ label: requestStatusConfig[status].label, clear: () => { document.getElementById('statusFilter').value = ''; filterRequests(); }});
+      }
+      if (priority) {
+        filters.push({ label: priorityConfig[priority].label, clear: () => { document.getElementById('priorityFilter').value = ''; filterRequests(); }});
+      }
+      if (type) {
+        filters.push({ label: type === 'equipment' ? 'Thiết Bị' : 'Vật Tư', clear: () => { document.getElementById('typeFilter').value = ''; filterRequests(); }});
+      }
+
+      container.innerHTML = filters.map((f, i) => `
+        <span class="filter-tag">
+          ${f.label}
+          <button onclick="clearFilter(${i})" style="background:none;border:none;cursor:pointer;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </span>
+      `).join('');
+    }
+
+    function renderRequests(requests) {
+      const tbody = document.getElementById('requestsTable');
+      const emptyState = document.getElementById('emptyState');
+      
+      document.getElementById('requestCount').textContent = requests.length;
+
+      if (requests.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      
+      tbody.innerHTML = requests.map(request => {
+        const statusClass = requestStatusConfig[request.status]?.color || 'badge-secondary';
+        const statusLabel = requestStatusConfig[request.status]?.label || request.status;
+        const priorityClass = priorityConfig[request.priority]?.color || 'badge-secondary';
+        const priorityLabel = priorityConfig[request.priority]?.label || request.priority;
+        const user = getCurrentUser();
+        const canProcess = user && (user.role === 'admin' || user.role === 'manager') && request.status === 'pending';
+        
+        return `
+          <tr>
+            <td><span class="font-medium text-sm">${request.id}</span></td>
+            <td>
+              <div>
+                <p class="font-medium text-sm">${request.requesterName}</p>
+                <p class="text-xs text-muted">${request.department}</p>
+              </div>
+            </td>
+            <td>
+              <div>
+                <p class="text-sm">${request.assetName}</p>
+                <p class="text-xs text-muted">(${request.assetType === 'equipment' ? 'Thiết Bị' : 'Vật Tư'})</p>
+              </div>
+            </td>
+            <td class="text-sm">${request.quantity}</td>
+            <td><span class="badge ${priorityClass}">${priorityLabel}</span></td>
+            <td class="text-sm">${formatDate(request.createdDate)}</td>
+            <td><span class="badge ${statusClass}">${statusLabel}</span></td>
+            <td class="text-right">
+              <div class="flex gap-2 justify-end">
+                <button class="btn btn-sm btn-secondary" onclick="viewDetail('${request.id}')">Chi Tiết</button>
+                ${canProcess ? `<button class="btn btn-sm btn-outline" onclick="openProcessModal('${request.id}')">Xử Lý</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateAssetOptions() {
+      const type = document.getElementById('assetType').value;
+      const select = document.getElementById('assetName');
+      
+      if (type === 'equipment') {
+        select.innerHTML = '<option value="">Chọn thiết bị</option>' +
+          mockEquipment.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+      } else if (type === 'supplies') {
+        select.innerHTML = '<option value="">Chọn vật tư</option>' +
+          mockSupplies.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      } else {
+        select.innerHTML = '<option value="">Chọn tài sản</option>';
+      }
+    }
+
+    function openAddModal() {
+      document.getElementById('addModal').classList.add('active');
+      document.getElementById('addRequestForm').reset();
+      document.getElementById('assetName').innerHTML = '<option value="">Chọn tài sản</option>';
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.remove('active');
+    }
+
+    function submitRequest() {
+      const form = document.getElementById('addRequestForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const type = document.getElementById('assetType').value;
+      const assetId = document.getElementById('assetName').value;
+      let assetName = '';
+      
+      if (type === 'equipment') {
+        assetName = mockEquipment.find(e => e.id === assetId)?.name || '';
+      } else {
+        assetName = mockSupplies.find(s => s.id === assetId)?.name || '';
+      }
+
+      const user = getCurrentUser();
+      const newRequest = {
+        id: 'AR' + String(mockAllocationRequests.length + 1).padStart(3, '0'),
+        assetType: type,
+        assetId: assetId,
+        assetName: assetName,
+        requesterId: user?.id || '4',
+        requesterName: user?.name || 'Người Dùng',
+        department: user?.department || 'Chưa xác định',
+        quantity: parseInt(document.getElementById('quantity').value),
+        reason: document.getElementById('reason').value,
+        priority: document.getElementById('priority').value,
+        status: 'pending',
+        createdDate: new Date().toISOString().split('T')[0],
+        expectedDate: document.getElementById('expectedDate').value
+      };
+
+      mockAllocationRequests.unshift(newRequest);
+      closeAddModal();
+      loadRequests();
+      showToast('Yêu cầu đã được tạo thành công!', 'success');
+    }
+
+    function openProcessModal(id) {
+      selectedRequestId = id;
+      const request = mockAllocationRequests.find(r => r.id === id);
+      
+      if (request) {
+        document.getElementById('processRequestId').textContent = request.id;
+        document.getElementById('processAssetName').textContent = request.assetName;
+        document.getElementById('processQuantity').textContent = request.quantity;
+        document.getElementById('processReason').textContent = request.reason;
+        document.getElementById('processNotes').value = '';
+        document.getElementById('processModal').classList.add('active');
+      }
+    }
+
+    function closeProcessModal() {
+      document.getElementById('processModal').classList.remove('active');
+      selectedRequestId = null;
+    }
+
+    function approveRequest() {
+      if (!selectedRequestId) return;
+      
+      const index = mockAllocationRequests.findIndex(r => r.id === selectedRequestId);
+      if (index !== -1) {
+        mockAllocationRequests[index].status = 'approved';
+        closeProcessModal();
+        loadRequests();
+        showToast('Yêu cầu đã được phê duyệt!', 'success');
+      }
+    }
+
+    function rejectRequest() {
+      if (!selectedRequestId) return;
+      
+      const index = mockAllocationRequests.findIndex(r => r.id === selectedRequestId);
+      if (index !== -1) {
+        mockAllocationRequests[index].status = 'rejected';
+        closeProcessModal();
+        loadRequests();
+        showToast('Yêu cầu đã bị từ chối!', 'warning');
+      }
+    }
+
+    function viewDetail(id) {
+      showToast('Xem chi tiết yêu cầu ' + id, 'info');
+    }
+  </script>
+</body>
+</html>

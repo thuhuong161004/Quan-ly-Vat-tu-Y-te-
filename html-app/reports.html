@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo Cáo - WMS Bệnh Viện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <header class="top-nav">
+      <div class="top-nav-container">
+        <a href="dashboard.html" class="top-nav-logo">
+          <div class="top-nav-logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <span>WMS Bệnh Viện</span>
+        </a>
+        
+        <nav class="top-nav-menu" id="navMenu">
+          <a href="equipment.html" class="top-nav-item">Thiết Bị</a>
+          <a href="supplies.html" class="top-nav-item">Vật Tư & Kho</a>
+          <a href="maintenance.html" class="top-nav-item">Bảo Trì</a>
+          <a href="requests.html" class="top-nav-item">Yêu Cầu</a>
+          <a href="reports.html" class="top-nav-item active">Báo Cáo</a>
+        </nav>
+        
+        <div class="top-nav-right">
+          <div class="top-nav-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" placeholder="Tìm kiếm...">
+          </div>
+          
+          <div class="dropdown">
+            <button class="top-nav-notification" onclick="toggleDropdown('notificationDropdown')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="badge-dot"></span>
+            </button>
+            <div class="dropdown-menu" id="notificationDropdown">
+              <div class="dropdown-header"><strong>Thông báo</strong></div>
+              <a href="#" class="dropdown-item">
+                <div>
+                  <p class="font-medium">Báo cáo hằng tháng</p>
+                  <p class="text-xs text-muted">Báo cáo tháng 4 đã sẵn sàng</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          
+          <div class="dropdown">
+            <div class="top-nav-user" onclick="toggleDropdown('userDropdown')">
+              <div class="top-nav-avatar" id="userAvatar">U</div>
+              <div class="top-nav-user-info">
+                <div class="top-nav-user-name" id="userName">Người dùng</div>
+                <div class="top-nav-user-role" id="userRole">Vai trò</div>
+              </div>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <div class="dropdown-header">
+                <p class="font-semibold" id="dropdownUserName">Người dùng</p>
+                <p class="text-xs text-muted" id="dropdownUserEmail">email@hospital.vn</p>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="profile.html" class="dropdown-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Hồ Sơ
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item" onclick="logout()" style="color: var(--danger);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Đăng Xuất
+              </a>
+            </div>
+          </div>
+          
+          <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div id="reportOverview">
+        <div class="page-header">
+          <div>
+            <h1>Báo Cáo & Thống Kê</h1>
+            <p class="text-muted">Tổng quan và phân tích dữ liệu hệ thống</p>
+          </div>
+          <div class="flex gap-2">
+            <select class="form-select" style="width: 180px;" id="reportPeriod">
+              <option value="week">Tuần này</option>
+              <option value="month" selected>Tháng này</option>
+              <option value="quarter">Quý này</option>
+              <option value="year">Năm nay</option>
+            </select>
+            <button class="btn btn-primary" onclick="exportReport()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Xuất Báo Cáo
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid mb-4">
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Tổng Thiết Bị</span>
+              <div class="stat-icon blue">TB</div>
+            </div>
+            <div class="stat-value" id="overviewTotalEquipment">156</div>
+            <div class="stat-change positive" id="overviewEquipmentChange">+12 thiết bị so với tháng trước</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Tổng Vật Tư</span>
+              <div class="stat-icon green">VT</div>
+            </div>
+            <div class="stat-value" id="overviewTotalSupplies">3,520</div>
+            <div class="stat-change positive" id="overviewSuppliesChange">+8.5% tồn kho hiện tại</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Chi Phí Bảo Trì</span>
+              <div class="stat-icon orange">$</div>
+            </div>
+            <div class="stat-value" id="overviewMaintenanceCost">762M</div>
+            <div class="stat-change negative" id="overviewMaintenanceChange">-5.2% so với năm trước</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Yêu Cầu Xử Lý</span>
+              <div class="stat-icon green">YC</div>
+            </div>
+            <div class="stat-value" id="overviewRequestCompletion">200</div>
+            <div class="stat-change positive" id="overviewRequestChange">92% hoàn thành tháng này</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 mb-4">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Trạng Thái Thiết Bị</h3>
+            </div>
+            <div class="card-content">
+              <canvas id="equipmentStatusChart" height="280"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Xu Hướng Yêu Cầu</h3>
+            </div>
+            <div class="card-content">
+              <canvas id="requestsChart" height="280"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 mb-4">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Lịch Bảo Trì Sắp Tới</h3>
+            </div>
+            <div class="card-content">
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div>
+                  <div class="font-semibold">Máy Siêu Âm</div>
+                  <div class="text-sm text-muted">2024-12-20 - Kỹ Sư Trần</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div>
+                  <div class="font-semibold">Máy CT Scanner</div>
+                  <div class="text-sm text-muted">2024-12-22 - Kỹ Sư Lê</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div>
+                  <div class="font-semibold">Máy MRI</div>
+                  <div class="text-sm text-muted">2024-12-25 - Kỹ Sư Phạm</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Vật Tư Sắp Hết</h3>
+            </div>
+            <div class="card-content">
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div>
+                  <div class="font-semibold">Dung Dịch Sát Khuẩn</div>
+                  <div class="text-sm text-muted">Còn 5 ngày</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div>
+                  <div class="font-semibold">Thuốc Gây Mê Propofol</div>
+                  <div class="text-sm text-muted">Còn 10 ngày</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div>
+                  <div class="font-semibold">Khẩu Trang N95</div>
+                  <div class="text-sm text-muted">Còn 20 ngày</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-right mt-4">
+          <button class="btn btn-primary" onclick="openReportDetails()">Xem Chi Tiết</button>
+        </div>
+      </div>
+
+      <div id="reportDetails" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>Báo Cáo Chi Tiết</h1>
+            <p class="text-muted">Xem chi tiết theo từng mục quản lý</p>
+          </div>
+          <button class="btn btn-secondary" onclick="backToOverview()">Quay Lại Tổng Quan</button>
+        </div>
+
+        <div class="report-tabs mb-4">
+          <button id="detailTab-overview" class="btn btn-primary" onclick="showDetailSection('overview')">Tổng Quan</button>
+          <button id="detailTab-equipment" class="btn btn-outline" onclick="showDetailSection('equipment')">Thiết Bị</button>
+          <button id="detailTab-supplies" class="btn btn-outline" onclick="showDetailSection('supplies')">Vật Tư</button>
+          <button id="detailTab-maintenance" class="btn btn-outline" onclick="showDetailSection('maintenance')">Bảo Trì</button>
+          <button id="detailTab-requests" class="btn btn-outline" onclick="showDetailSection('requests')">Yêu Cầu</button>
+        </div>
+
+        <div id="detailSection-overview" class="detail-section">
+          <div class="stats-grid mb-4">
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Tổng Thiết Bị</span>
+                <div class="stat-icon blue">TB</div>
+              </div>
+              <div class="stat-value">156</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Hoạt Động</span>
+                <div class="stat-icon green">142</div>
+              </div>
+              <div class="stat-value">142</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Đang Bảo Trì</span>
+                <div class="stat-icon orange">8</div>
+              </div>
+              <div class="stat-value">8</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Hư Hỏng</span>
+                <div class="stat-icon red">6</div>
+              </div>
+              <div class="stat-value">6</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 mb-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Thiết Bị Theo Danh Mục</h3></div>
+              <div class="card-content">
+                <canvas id="detailEquipmentChart" height="280"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Giá Trị Thiết Bị</h3></div>
+              <div class="card-content">
+                <canvas id="detailEquipmentValueChart" height="280"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Thiết Bị Sử Dụng Nhiều Nhất</h3></div>
+            <div class="card-content">
+              <div class="table-container">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Tên Thiết Bị</th>
+                      <th>Khoa/Phòng</th>
+                      <th>Tỷ Lệ Sử Dụng</th>
+                      <th>Trạng Thái</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Máy Siêu Âm GE Logiq E10</td>
+                      <td>Phòng Khám Tim Mạch</td>
+                      <td>98%</td>
+                      <td><span class="badge badge-success">Hoạt Động</span></td>
+                    </tr>
+                    <tr>
+                      <td>Máy Theo Dõi Philips IntelliVue</td>
+                      <td>Phòng Hồi Sức</td>
+                      <td>95%</td>
+                      <td><span class="badge badge-success">Hoạt Động</span></td>
+                    </tr>
+                    <tr>
+                      <td>Máy Điện Tim Mindray</td>
+                      <td>Phòng Cấp Cứu</td>
+                      <td>92%</td>
+                      <td><span class="badge badge-success">Hoạt Động</span></td>
+                    </tr>
+                    <tr>
+                      <td>Máy X-Quang Siemens</td>
+                      <td>Phòng Chẩn Đoán</td>
+                      <td>88%</td>
+                      <td><span class="badge badge-warning">Bảo Trì</span></td>
+                    </tr>
+                    <tr>
+                      <td>Máy Thở ResMed</td>
+                      <td>Phòng ICU</td>
+                      <td>85%</td>
+                      <td><span class="badge badge-success">Hoạt Động</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="detailSection-equipment" class="detail-section" style="display:none;">
+          <div class="stats-grid mb-4">
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Tổng Thiết Bị</span><div class="stat-icon blue">TB</div></span></div>
+              <div class="stat-value">156</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Hoạt Động</span><div class="stat-icon green">142</div></span></div>
+              <div class="stat-value">142</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Bảo Trì</span><div class="stat-icon orange">8</div></span></div>
+              <div class="stat-value">8</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Hư Hỏng</span><div class="stat-icon red">6</div></span></div>
+              <div class="stat-value">6</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 mb-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Thiết Bị Theo Danh Mục</h3></div>
+              <div class="card-content">
+                <canvas id="detailEquipmentCategoryChart" height="280"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Giá Trị Theo Danh Mục</h3></div>
+              <div class="card-content">
+                <canvas id="detailEquipmentCategoryValueChart" height="280"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 mb-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Xu Hướng Sử Dụng Thiết Bị</h3></div>
+              <div class="card-content">
+                <canvas id="detailEquipmentUsageChart" height="280"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Bản Đồ Vị Trí Thiết Bị</h3></div>
+              <div class="card-content">
+                <div class="map-placeholder" style="height:280px; display:flex; align-items:center; justify-content:center; background:#f8fafc; color:#334155; border:1px solid #cbd5e1; border-radius:0.75rem;">
+                  Bản đồ vị trí thiết bị
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="detailSection-supplies" class="detail-section" style="display:none;">
+          <div class="stats-grid mb-4">
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Tổng Mục Vật Tư</span><div class="stat-icon blue">53</div></span></div>
+              <div class="stat-value">53</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Tồn Kho Tốt</span><div class="stat-icon green">42</div></span></div>
+              <div class="stat-value">42</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Cảnh Báo Hạn</span><div class="stat-icon orange">8</div></span></div>
+              <div class="stat-value">8</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Đã Hết Hạn</span><div class="stat-icon red">3</div></span></div>
+              <div class="stat-value">3</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 mb-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Trạng Thái Vật Tư</h3></div>
+              <div class="card-content">
+                <canvas id="detailSuppliesStatusChart" height="280"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Tồn Kho Theo Danh Mục</h3></div>
+              <div class="card-content">
+                <canvas id="detailSuppliesStockChart" height="280"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 mb-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Xu Hướng Xuất Kho</h3></div>
+              <div class="card-content">
+                <canvas id="detailSuppliesTrendChart" height="280"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Bản Đồ Kho Vật Tư</h3></div>
+              <div class="card-content">
+                <div class="map-placeholder" style="height:280px; display:flex; align-items:center; justify-content:center; background:#f8fafc; color:#334155; border:1px solid #cbd5e1; border-radius:0.75rem;">
+                  Bản đồ kho vật tư
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Giá Trị Tồn Kho Chi Tiết</h3></div>
+            <div class="card-content">
+              <div class="table-container">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Danh Mục</th>
+                      <th>Số Lượng Tồn</th>
+                      <th>Mức Tối Thiểu</th>
+                      <th>Tỷ Lệ</th>
+                      <th>Giá Trị (VNĐ)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Vật Tư Tiêu Hao</td>
+                      <td>1,250</td>
+                      <td>800</td>
+                      <td>156%</td>
+                      <td>125 triệu</td>
+                    </tr>
+                    <tr>
+                      <td>Bảo Vệ</td>
+                      <td>850</td>
+                      <td>500</td>
+                      <td>170%</td>
+                      <td>85 triệu</td>
+                    </tr>
+                    <tr>
+                      <td>Vệ Sinh</td>
+                      <td>420</td>
+                      <td>300</td>
+                      <td>140%</td>
+                      <td>42 triệu</td>
+                    </tr>
+                    <tr>
+                      <td>Dược Phẩm</td>
+                      <td>680</td>
+                      <td>400</td>
+                      <td>170%</td>
+                      <td>340 triệu</td>
+                    </tr>
+                    <tr>
+                      <td>Thiết Bị Nhỏ</td>
+                      <td>320</td>
+                      <td>200</td>
+                      <td>160%</td>
+                      <td>160 triệu</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="detailSection-maintenance" class="detail-section" style="display:none;">
+          <div class="stats-grid mb-4">
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Lịch Bảo Trì</span><div class="stat-icon blue">12</div></span></div>
+              <div class="stat-value">12</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Chi Phí</span><div class="stat-icon orange">125M</div></span></div>
+              <div class="stat-value">125M VNĐ</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Yêu Cầu Bảo Trì</span><div class="stat-icon green">38</div></span></div>
+              <div class="stat-value">38</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Thời Gian TB</span><div class="stat-icon teal">2.1</div></span></div>
+              <div class="stat-value">2.1 ngày</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 mb-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Theo Dõi Bảo Trì</h3></div>
+              <div class="card-content">
+                <canvas id="detailMaintenanceChart" height="280"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Bảo Trì Sắp Tới</h3></div>
+              <div class="card-content">
+                <ul class="space-y-2">
+                  <li>Máy Siêu Âm - 2024-12-20</li>
+                  <li>Máy CT Scanner - 2024-12-22</li>
+                  <li>Máy MRI - 2024-12-25</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 mb-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Bảo Trì Theo Loại</h3></div>
+              <div class="card-content">
+                <canvas id="detailMaintenanceTypeChart" height="280"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Bản Đồ Công Việc Bảo Trì</h3></div>
+              <div class="card-content">
+                <div class="map-placeholder" style="height:280px; display:flex; align-items:center; justify-content:center; background:#f8fafc; color:#334155; border:1px solid #cbd5e1; border-radius:0.75rem;">
+                  Bản đồ công việc bảo trì
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="detailSection-requests" class="detail-section" style="display:none;">
+          <div class="stats-grid mb-4">
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Tổng Yêu Cầu</span><div class="stat-icon blue">200</div></span></div>
+              <div class="stat-value">200</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Chờ Xử Lý</span><div class="stat-icon orange">15</div></span></div>
+              <div class="stat-value">15</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Đã Hoàn Thành</span><div class="stat-icon green">145</div></span></div>
+              <div class="stat-value">145</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header"><span class="stat-title">Thời Gian TB</span><div class="stat-icon teal">2.1</div></span></div>
+              <div class="stat-value">2.1 ngày</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 mb-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Trạng Thái Yêu Cầu</h3></div>
+              <div class="card-content">
+                <canvas id="detailRequestsStatusChart" height="280"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Xu Hướng Yêu Cầu</h3></div>
+              <div class="card-content">
+                <canvas id="detailRequestsTrendChart" height="280"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 mb-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Ưu Tiên Yêu Cầu</h3></div>
+              <div class="card-content">
+                <canvas id="detailRequestsPriorityChart" height="280"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Bản Đồ Phân Bố Yêu Cầu</h3></div>
+              <div class="card-content">
+                <div class="map-placeholder" style="height:280px; display:flex; align-items:center; justify-content:center; background:#f8fafc; color:#334155; border:1px solid #cbd5e1; border-radius:0.75rem;">
+                  Bản đồ phân bố yêu cầu
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Yêu Cầu Theo Khoa/Phòng</h3></div>
+            <div class="card-content">
+              <div class="table-container">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Khoa/Phòng</th>
+                      <th>Tổng Yêu Cầu</th>
+                      <th>Được Duyệt</th>
+                      <th>Tỷ Lệ Duyệt</th>
+                      <th>TG Xử Lý TB</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Phòng Khám Tim Mạch</td>
+                      <td>45</td>
+                      <td>40</td>
+                      <td>89%</td>
+                      <td>2.5</td>
+                    </tr>
+                    <tr>
+                      <td>Phòng Cấp Cứu</td>
+                      <td>62</td>
+                      <td>58</td>
+                      <td>94%</td>
+                      <td>1.2</td>
+                    </tr>
+                    <tr>
+                      <td>Phòng Hồi Sức</td>
+                      <td>38</td>
+                      <td>35</td>
+                      <td>92%</td>
+                      <td>1.8</td>
+                    </tr>
+                    <tr>
+                      <td>Phòng Xét Nghiệm</td>
+                      <td>28</td>
+                      <td>25</td>
+                      <td>89%</td>
+                      <td>3.2</td>
+                    </tr>
+                    <tr>
+                      <td>Phòng Phẫu Thuật</td>
+                      <td>62</td>
+                      <td>48</td>
+                      <td>92%</td>
+                      <td>2.0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© Bệnh viện Đa khoa khu vực miền núi phía Bắc Quảng Nam</p>
+    </footer>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let equipmentStatusChart;
+    let requestsChart;
+    let detailEquipmentUsageChart;
+    let detailSuppliesTrendChart;
+    let detailMaintenanceChart;
+    let detailRequestsTrendChart;
+
+    const reportDataByPeriod = {
+      week: {
+        overview: {
+          totalEquipment: '142',
+          equipmentChange: '+4% so với tuần trước',
+          totalSupplies: '3,200',
+          suppliesChange: '+3.5% so với tuần trước',
+          maintenanceCost: '110M',
+          maintenanceChange: '-7% so với tuần trước',
+          requestCompletion: '185',
+          requestChange: '88% hoàn thành'
+        },
+        equipmentStatus: [108, 18, 8, 8],
+        requestsTrend: [22, 24, 20, 23, 25, 28],
+        equipmentUsage: [280, 300, 290, 310, 330, 340],
+        suppliesTrend: [160, 170, 165, 175, 180, 190],
+        maintenanceTrend: [7, 8, 8, 9, 10, 11],
+        requestsTrendDetail: [22, 25, 24, 27, 28, 30]
+      },
+      month: {
+        overview: {
+          totalEquipment: '156',
+          equipmentChange: '+12 thiết bị so với tháng trước',
+          totalSupplies: '3,520',
+          suppliesChange: '+8.5% tồn kho hiện tại',
+          maintenanceCost: '762M',
+          maintenanceChange: '-5.2% so với năm trước',
+          requestCompletion: '200',
+          requestChange: '92% hoàn thành tháng này'
+        },
+        equipmentStatus: [120, 18, 8, 10],
+        requestsTrend: [25, 32, 28, 35, 30, 38],
+        equipmentUsage: [320, 360, 310, 390, 420, 450],
+        suppliesTrend: [180, 210, 190, 220, 205, 230],
+        maintenanceTrend: [10, 12, 9, 14, 11, 12],
+        requestsTrendDetail: [30, 35, 28, 40, 45, 50]
+      },
+      quarter: {
+        overview: {
+          totalEquipment: '168',
+          equipmentChange: '+8% so với quý trước',
+          totalSupplies: '4,100',
+          suppliesChange: '+12% so với quý trước',
+          maintenanceCost: '810M',
+          maintenanceChange: '+3% so với quý trước',
+          requestCompletion: '235',
+          requestChange: '94% hoàn thành'
+        },
+        equipmentStatus: [130, 20, 10, 8],
+        requestsTrend: [26, 34, 31, 37, 33, 40],
+        equipmentUsage: [330, 390, 360, 420, 450, 470],
+        suppliesTrend: [190, 235, 220, 240, 230, 250],
+        maintenanceTrend: [12, 14, 11, 15, 14, 16],
+        requestsTrendDetail: [32, 38, 33, 45, 42, 48]
+      },
+      year: {
+        overview: {
+          totalEquipment: '170',
+          equipmentChange: '+12% so với năm trước',
+          totalSupplies: '4,800',
+          suppliesChange: '+18% so với năm trước',
+          maintenanceCost: '900M',
+          maintenanceChange: '+10% so với năm trước',
+          requestCompletion: '260',
+          requestChange: '95% hoàn thành'
+        },
+        equipmentStatus: [135, 22, 11, 8],
+        requestsTrend: [28, 36, 33, 42, 39, 47],
+        equipmentUsage: [340, 410, 380, 450, 470, 500],
+        suppliesTrend: [210, 250, 235, 265, 255, 280],
+        maintenanceTrend: [14, 16, 14, 18, 17, 19],
+        requestsTrendDetail: [35, 42, 37, 50, 46, 55]
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      checkAuth();
+      updateUserInfo();
+      initCharts();
+      showReportOverview();
+      const reportPeriodSelect = document.getElementById('reportPeriod');
+      if (reportPeriodSelect) {
+        reportPeriodSelect.addEventListener('change', updateReportData);
+      }
+      updateReportData();
+    });
+    
+    function initCharts() {
+      const equipmentCtx = document.getElementById('equipmentStatusChart')?.getContext('2d');
+      if (equipmentCtx) {
+        equipmentStatusChart = new Chart(equipmentCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Hoạt động', 'Bảo trì', 'Hư hỏng', 'Chờ xử lý'],
+            datasets: [{
+              data: [120, 18, 8, 10],
+              backgroundColor: ['#22c55e', '#f59e0b', '#ef4444', '#64748b'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+      }
+
+      const requestsCtx = document.getElementById('requestsChart')?.getContext('2d');
+      if (requestsCtx) {
+        requestsChart = new Chart(requestsCtx, {
+          type: 'line',
+          data: {
+            labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+            datasets: [{
+              label: 'Cấp phát',
+              data: [25, 32, 28, 35, 30, 38],
+              borderColor: '#2563eb',
+              tension: 0.3,
+              fill: false
+            }, {
+              label: 'Sửa chữa',
+              data: [15, 18, 22, 17, 15, 14],
+              borderColor: '#f59e0b',
+              tension: 0.3,
+              fill: false
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      }
+
+      const detailEquipmentCtx = document.getElementById('detailEquipmentChart')?.getContext('2d');
+      if (detailEquipmentCtx) {
+        new Chart(detailEquipmentCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Xét Nghiệm', 'Cấp Cứu', 'Nội','Ngoại','ICU'],
+            datasets: [{
+              label: 'Số thiết bị',
+              data: [37, 22, 18, 24, 28],
+              backgroundColor: '#3b82f6',
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: { beginAtZero: true }
+            }
+          }
+        });
+      }
+
+      const detailEquipmentValueCtx = document.getElementById('detailEquipmentValueChart')?.getContext('2d');
+      if (detailEquipmentValueCtx) {
+        new Chart(detailEquipmentValueCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['MRI', 'X-Quang', 'Siêu Âm', 'Monitor', 'Máy Thở'],
+            datasets: [{
+              data: [18, 25, 22, 16, 12],
+              backgroundColor: ['#2563eb', '#ef4444', '#22c55e', '#f59e0b', '#a855f7'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom' }
+            }
+          }
+        });
+      }
+
+      const detailEquipmentUsageCtx = document.getElementById('detailEquipmentUsageChart')?.getContext('2d');
+      if (detailEquipmentUsageCtx) {
+        detailEquipmentUsageChart = new Chart(detailEquipmentUsageCtx, {
+          type: 'line',
+          data: {
+            labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+            datasets: [{
+              label: 'Lượt sử dụng',
+              data: [320, 360, 310, 390, 420, 450],
+              borderColor: '#3b82f6',
+              backgroundColor: 'rgba(59, 130, 246, 0.2)',
+              tension: 0.3,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+
+      const detailSuppliesStatusCtx = document.getElementById('detailSuppliesStatusChart')?.getContext('2d');
+      if (detailSuppliesStatusCtx) {
+        new Chart(detailSuppliesStatusCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Tồn tốt', 'Sắp hết', 'Hết hạn'],
+            datasets: [{
+              data: [42, 8, 3],
+              backgroundColor: ['#22c55e', '#f59e0b', '#ef4444'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom' }
+            }
+          }
+        });
+      }
+
+      const detailSuppliesStockCtx = document.getElementById('detailSuppliesStockChart')?.getContext('2d');
+      if (detailSuppliesStockCtx) {
+        new Chart(detailSuppliesStockCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Tiêu Hao', 'Bảo Vệ', 'Vệ Sinh', 'Dược Phẩm', 'Nhỏ'],
+            datasets: [{
+              label: 'Số lượng tồn',
+              data: [1250, 850, 420, 680, 320],
+              backgroundColor: '#10b981',
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+
+      const detailSuppliesTrendCtx = document.getElementById('detailSuppliesTrendChart')?.getContext('2d');
+      if (detailSuppliesTrendCtx) {
+        detailSuppliesTrendChart = new Chart(detailSuppliesTrendCtx, {
+          type: 'line',
+          data: {
+            labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+            datasets: [{
+              label: 'Xuất kho',
+              data: [180, 210, 190, 220, 205, 230],
+              borderColor: '#0ea5e9',
+              backgroundColor: 'rgba(14, 165, 233, 0.2)',
+              tension: 0.3,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+
+      const detailMaintenanceCtx = document.getElementById('detailMaintenanceChart')?.getContext('2d');
+      if (detailMaintenanceCtx) {
+        detailMaintenanceChart = new Chart(detailMaintenanceCtx, {
+          type: 'line',
+          data: {
+            labels: ['Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+            datasets: [{
+              label: 'Số buổi bảo trì',
+              data: [10, 12, 9, 14, 11, 12],
+              borderColor: '#f59e0b',
+              backgroundColor: 'rgba(245, 158, 11, 0.2)',
+              tension: 0.3,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+
+      const detailMaintenanceTypeCtx = document.getElementById('detailMaintenanceTypeChart')?.getContext('2d');
+      if (detailMaintenanceTypeCtx) {
+        new Chart(detailMaintenanceTypeCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Bảo dưỡng', 'Sửa chữa', 'Hiệu chuẩn', 'Kiểm định'],
+            datasets: [{
+              label: 'Số lần',
+              data: [14, 12, 8, 6],
+              backgroundColor: ['#2563eb', '#f97316', '#a855f7', '#22c55e'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+
+      const detailRequestsStatusCtx = document.getElementById('detailRequestsStatusChart')?.getContext('2d');
+      if (detailRequestsStatusCtx) {
+        new Chart(detailRequestsStatusCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Hoàn thành', 'Chờ xử lý', 'Đang xử lý'],
+            datasets: [{
+              data: [145, 15, 40],
+              backgroundColor: ['#22c55e', '#f59e0b', '#3b82f6'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+      }
+
+      const detailRequestsTrendCtx = document.getElementById('detailRequestsTrendChart')?.getContext('2d');
+      if (detailRequestsTrendCtx) {
+        detailRequestsTrendChart = new Chart(detailRequestsTrendCtx, {
+          type: 'line',
+          data: {
+            labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+            datasets: [{
+              label: 'Yêu cầu mới',
+              data: [30, 35, 28, 40, 45, 50],
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.2)',
+              tension: 0.3,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+    }
+
+    function updateReportData() {
+      const period = document.getElementById('reportPeriod')?.value || 'month';
+      const periodData = reportDataByPeriod[period] || reportDataByPeriod.month;
+      const overview = periodData.overview;
+      document.getElementById('overviewTotalEquipment').textContent = overview.totalEquipment;
+      document.getElementById('overviewEquipmentChange').textContent = overview.equipmentChange;
+      document.getElementById('overviewTotalSupplies').textContent = overview.totalSupplies;
+      document.getElementById('overviewSuppliesChange').textContent = overview.suppliesChange;
+      document.getElementById('overviewMaintenanceCost').textContent = overview.maintenanceCost;
+      document.getElementById('overviewMaintenanceChange').textContent = overview.maintenanceChange;
+      document.getElementById('overviewRequestCompletion').textContent = overview.requestCompletion;
+      document.getElementById('overviewRequestChange').textContent = overview.requestChange;
+
+      if (equipmentStatusChart) {
+        equipmentStatusChart.data.datasets[0].data = periodData.equipmentStatus;
+        equipmentStatusChart.update();
+      }
+      if (requestsChart) {
+        requestsChart.data.datasets[0].data = periodData.requestsTrend;
+        requestsChart.data.datasets[1].data = periodData.requestsTrend.map(value => Math.max(value - 8, 10));
+        requestsChart.update();
+      }
+      if (detailEquipmentUsageChart) {
+        detailEquipmentUsageChart.data.datasets[0].data = periodData.equipmentUsage;
+        detailEquipmentUsageChart.update();
+      }
+      if (detailSuppliesTrendChart) {
+        detailSuppliesTrendChart.data.datasets[0].data = periodData.suppliesTrend;
+        detailSuppliesTrendChart.update();
+      }
+      if (detailMaintenanceChart) {
+        detailMaintenanceChart.data.datasets[0].data = periodData.maintenanceTrend;
+        detailMaintenanceChart.update();
+      }
+      if (detailRequestsTrendChart) {
+        detailRequestsTrendChart.data.datasets[0].data = periodData.requestsTrendDetail;
+        detailRequestsTrendChart.update();
+      }
+    }
+
+    function showReportOverview() {
+      document.getElementById('reportOverview').style.display = 'block';
+      document.getElementById('reportDetails').style.display = 'none';
+      showDetailSection('overview');
+    }
+
+    function openReportDetails() {
+      document.getElementById('reportOverview').style.display = 'none';
+      document.getElementById('reportDetails').style.display = 'block';
+      showDetailSection('overview');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToOverview() {
+      document.getElementById('reportDetails').style.display = 'none';
+      document.getElementById('reportOverview').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showDetailSection(section) {
+      const sections = ['overview', 'equipment', 'supplies', 'maintenance', 'requests'];
+      sections.forEach(name => {
+        const sectionEl = document.getElementById(`detailSection-${name}`);
+        if (sectionEl) {
+          sectionEl.style.display = name === section ? 'block' : 'none';
+        }
+        const tab = document.getElementById(`detailTab-${name}`);
+        if (tab) {
+          tab.className = name === section ? 'btn btn-primary' : 'btn btn-outline';
+        }
+      });
+    }
+
+    function exportReport() {
+      const period = document.getElementById('reportPeriod').value;
+      const periodLabel = document.getElementById('reportPeriod').options[document.getElementById('reportPeriod').selectedIndex].text;
+      
+      // Get current date for filename
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('vi-VN').replace(/\//g, '-');
+      const filename = `Bao_Cao_WMS_${period}_${dateStr}.csv`;
+      
+      // Report header
+      let csv = 'BÁO CÁO HỆ THỐNG QUẢN LÝ THIẾT BỊ Y TẾ - BỆNH VIỆN\n';
+      csv += `Kỳ báo cáo: ${periodLabel}\n`;
+      csv += `Ngày xuất: ${now.toLocaleString('vi-VN')}\n`;
+      csv += '\n';
+      
+      // Statistics section
+      csv += '=== THỐNG KÊ CHUNG ===\n';
+      csv += 'Chỉ tiêu,Giá trị\n';
+      csv += 'Tổng thiết bị,156\n';
+      csv += 'Giá trị tồn kho,2.4 tỷ VNĐ\n';
+      csv += 'Chi phí bảo trì,125 triệu VNĐ\n';
+      csv += 'Tỷ lệ hoạt động,92.5%\n';
+      csv += '\n';
+      
+      // Summary table
+      csv += '=== TỔNG HỢP HOẠT ĐỘNG ===\n';
+      csv += 'Chỉ tiêu,Tháng trước,Tháng này,Biến động,Xu hướng\n';
+      csv += 'Thiết bị hoạt động,142,148,+4.2%,↑\n';
+      csv += 'Bảo trì hoàn thành,18,23,+27.8%,↑\n';
+      csv += 'Yêu cầu xử lý,45,52,+15.6%,↑\n';
+      csv += 'Vật tư xuất kho,1250,1380,+10.4%,↑\n';
+      csv += 'Chi phí bảo trì (triệu),142,125,-12.0%,↓\n';
+      csv += '\n';
+      
+      // Additional notes
+      csv += '=== GHI CHÚ ===\n';
+      csv += 'Báo cáo được tạo tự động từ hệ thống\n';
+      csv += 'Dữ liệu chỉ mang tính tham khảo\n';
+      csv += 'Liên hệ Phòng Quản Lý để xác nhận thông tin chi tiết\n';
+      
+      // Create blob and download with UTF-8 BOM for Excel support
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      
+      link.setAttribute('href', url);
+      link.setAttribute('download', filename);
+      link.style.visibility = 'hidden';
+      
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      // Show success message
+      showToast(`Đã tải báo cáo: ${filename}`, 'success');
+    }
+  </script>
+</body>
+</html>

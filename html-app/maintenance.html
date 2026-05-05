@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảo Trì - WMS Bệnh Viện</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app-layout">
+
+<!-- ===== HEADER GIỮ NGUYÊN ===== -->
+<header class="top-nav">
+  <div class="top-nav-container">
+    <a href="dashboard.html" class="top-nav-logo">
+      <div class="top-nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <span>WMS Bệnh Viện</span>
+    </a>
+
+    <nav class="top-nav-menu">
+      <a href="equipment.html" class="top-nav-item">Thiết Bị</a>
+      <a href="supplies.html" class="top-nav-item">Vật Tư & Kho</a>
+      <a href="maintenance.html" class="top-nav-item active">Bảo Trì</a>
+      <a href="requests.html" class="top-nav-item">Yêu Cầu</a>
+      <a href="reports.html" class="top-nav-item">Báo Cáo</a>
+    </nav>
+
+    <div class="top-nav-right">
+      <input type="text" placeholder="Tìm kiếm..." class="form-input">
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="main-content">
+
+<!-- HEADER PAGE -->
+<div class="page-header">
+  <div>
+    <h1>Bảo Trì & Sửa Chữa</h1>
+    <p class="text-muted">Lịch bảo trì định kỳ và sửa chữa thiết bị</p>
+  </div>
+
+  <button type="button" class="btn btn-primary" onclick="openPlanModal()">
+  + Lên lịch bảo trì
+</button>
+</div>
+
+<!-- ===== STATS ===== -->
+<div class="stats-grid mb-4">
+  <div class="stat-card">
+    <div class="stat-title">Quá Hạn</div>
+    <div class="stat-value text-red">2</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">Đang Thực Hiện</div>
+    <div class="stat-value text-purple">2</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">Đã Lên Lịch</div>
+    <div class="stat-value text-blue">1</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">Hoàn Thành</div>
+    <div class="stat-value text-green">1</div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="card mb-4">
+  <div class="card-content flex gap-3">
+    <input class="form-input" placeholder="Tìm kiếm theo tên thiết bị, kỹ thuật viên...">
+    <button class="btn btn-outline">Bộ lọc</button>
+  </div>
+</div>
+
+<!-- ===== TABLE 1 ===== -->
+<div class="card mb-4">
+  <div class="card-header">
+    <h3>Lên Kế Hoạch Bảo Trì (5)</h3>
+  </div>
+
+  <div class="card-content">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Thiết Bị</th>
+          <th>Loại Bảo Trì</th>
+          <th>Lịch Bảo Trì</th>
+          <th>Kỹ Thuật Viên</th>
+          <th>Ưu Tiên</th>
+          <th>Trạng Thái</th>
+          <th>Hành Động</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Máy Siêu Âm</td>
+          <td>Phòng Ngừa</td>
+          <td>2024-12-20</td>
+          <td>Kỹ Sư Trần</td>
+          <td><span class="badge badge-warning">Trung Bình</span></td>
+          <td><span class="badge badge-info">Đã Lên Lịch</span></td>
+          <td><a class="btn btn-outline btn-sm" href="maintenance-detail.html?id=ultrasound">Chi tiết</a></td>
+        </tr>
+
+        <tr>
+          <td>Máy X-Quang</td>
+          <td>Sửa Chữa</td>
+          <td>2024-12-05</td>
+          <td>Lê Văn C</td>
+          <td><span class="badge badge-danger">Cao</span></td>
+          <td><span class="badge badge-danger">Quá Hạn</span></td>
+          <td><a class="btn btn-outline btn-sm" href="maintenance-detail.html?id=xray">Chi tiết</a></td>
+        </tr>
+
+        <tr>
+          <td>Máy Điện Tim 12 Kên</td>
+          <td>Phòng Ngừa</td>
+          <td>2024-11-28</td>
+          <td>Phạm Thị D</td>
+          <td><span class="badge badge-success">Thấp</span></td>
+          <td><span class="badge badge-warning">Đang Thực Hiện</span></td>
+          <td><a class="btn btn-outline btn-sm" href="maintenance-detail.html?id=ecg">Chi tiết</a></td>
+        </tr>
+
+        <tr>
+          <td>Máy Khí Dung Áp Lực Dương</td>
+          <td>Phòng Ngừa</td>
+          <td>2024-12-15</td>
+          <td>Đặng Văn E</td>
+          <td><span class="badge badge-warning">Trung Bình</span></td>
+          <td><span class="badge badge-info">Đã Lên Lịch</span></td>
+          <td><a class="btn btn-outline btn-sm" href="maintenance-detail.html?id=nebulizer">Chi tiết</a></td>
+        </tr>
+
+        <tr>
+          <td>Máy Thở Cơ Học</td>
+          <td>Sửa Chữa</td>
+          <td>2024-12-01</td>
+          <td>Kỹ Sư Trần</td>
+          <td><span class="badge badge-danger">Cao</span></td>
+          <td><span class="badge badge-success">Hoàn Thành</span></td>
+          <td><a class="btn btn-outline btn-sm" href="maintenance-detail.html?id=ventilator">Chi tiết</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== TABLE 2 ===== -->
+<div class="card">
+  <div class="card-header">
+    <h3>Xử Lý Yêu Cầu Bảo Trì/Sửa Chữa (3)</h3>
+  </div>
+
+  <div class="card-content">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Thiết Bị</th>
+          <th>Mô Tả Sự Cố</th>
+          <th>Người Báo Cáo</th>
+          <th>Mức Độ</th>
+          <th>Trạng Thái</th>
+          <th>Hành Động</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Máy Khí Dung Áp Lực Dương</td>
+          <td>Máy không hoạt động, không phát áp lực khí nén</td>
+          <td>Nguyễn Văn An</td>
+          <td><span class="badge badge-danger">Khẩn Cấp</span></td>
+          <td><span class="badge badge-warning">Chờ Xử Lý</span></td>
+          <td><a class="btn btn-outline btn-sm" href="maintenance-repair-detail.html?id=repair-1">Chi tiết</a></td>
+        </tr>
+
+        <tr>
+          <td>Máy Điện Tim 12 Kên</td>
+          <td>Đầu dò bị lỏng, cần kiểm tra lại</td>
+          <td>Nguyễn Văn An</td>
+          <td><span class="badge badge-danger">Cao</span></td>
+          <td><span class="badge badge-info">Đang Xử Lý</span></td>
+          <td><a class="btn btn-outline btn-sm" href="maintenance-repair-detail.html?id=repair-2">Chi tiết</a></td>
+        </tr>
+
+        <tr>
+          <td>Máy Siêu Âm</td>
+          <td>Hiệu chỉnh lại khoảng cách cắt lát</td>
+          <td>Nguyễn Văn An</td>
+          <td><span class="badge badge-success">Thấp</span></td>
+          <td><span class="badge badge-success">Hoàn Thành</span></td>
+          <td><a class="btn btn-outline btn-sm" href="maintenance-repair-detail.html?id=repair-3">Chi tiết</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<!-- Popup Lập kế hoạch bảo trì -->
+<div class="modal-overlay" id="modal-maintenance-plan">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Lập kế hoạch bảo trì</h3>
+      <button type="button" onclick="closePlanModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Thiết bị *</label>
+        <select class="form-input">
+          <option>Chọn thiết bị</option>
+          <option>Máy X-Quang</option>
+          <option>Máy CT Scan</option>
+          <option>Máy Siêu Âm</option>
+          <option>Máy Thở Cơ Học</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Chu kỳ bảo trì *</label>
+        <select class="form-input">
+          <option>Hàng tháng</option>
+          <option>Hàng quý</option>
+          <option>Hàng năm</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ngày bắt đầu *</label>
+        <input type="date" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Nội dung bảo trì *</label>
+        <textarea class="form-input" placeholder="VD: Kiểm tra, lau chùi, hiệu chuẩn..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Ghi chú</label>
+        <textarea class="form-input" placeholder="Ghi chú thêm..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closePlanModal()">Hủy</button>
+      <button class="btn btn-primary" onclick="savePlan()">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© Bệnh viện Đa khoa khu vực miền núi phía Bắc Quảng Nam</p>
+</footer>
+
+</div>
+<script>
+  function openPlanModal() {
+    const modal = document.getElementById('modal-maintenance-plan');
+    if (modal) modal.classList.add('active');
+  }
+
+  function closePlanModal() {
+    const modal = document.getElementById('modal-maintenance-plan');
+    if (modal) modal.classList.remove('active');
+  }
+
+  function savePlan() {
+    closePlanModal();
+    alert('Lưu kế hoạch bảo trì thành công!');
+  }
+</script>
+</body>
+</html>

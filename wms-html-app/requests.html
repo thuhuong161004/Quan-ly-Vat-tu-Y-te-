@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yêu Cầu - WMS Bệnh Viện</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="app-title">WMS Bệnh Viện</h1>
+            </div>
+            <nav class="header-nav">
+                <a href="dashboard.html">Thiết Bị</a>
+                <a href="supplies.html">Vật Tư & Kho</a>
+                <a href="maintenance.html">Bảo Trì</a>
+                <a href="requests.html" class="active">Yêu Cầu</a>
+                <a href="reports.html">Báo Cáo</a>
+                <a href="#" class="btn-logout" onclick="logout()">Đăng Xuất</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Quản Lý Yêu Cầu</h2>
+            </div>
+
+            <!-- Request Cards -->
+            <div class="request-cards">
+                <div class="request-card">
+                    <h3>Yêu Cầu Cấp Phát</h3>
+                    <p class="request-desc">Yêu cầu cấp phát thiết bị y tế và vật tư để đáp ứng nhu cầu hoạt động chuyên môn</p>
+                    <div class="request-stats">
+                        <div class="stat">
+                            <span class="stat-number">1</span>
+                            <span class="stat-label">Chờ Xử Lý</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">1</span>
+                            <span class="stat-label">Được Phê Duyệt</span>
+                        </div>
+                    </div>
+                    <a href="requests-allocation.html" class="btn btn-link">Xem Chi Tiết →</a>
+                </div>
+
+                <div class="request-card">
+                    <h3>Yêu Cầu Sửa Chữa</h3>
+                    <p class="request-desc">Yêu cầu sửa chữa khi phát hiện thiết bị y tế gặp sự cố trong quá trình sử dụng</p>
+                    <div class="request-stats">
+                        <div class="stat">
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Đang Xử Lý</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">1</span>
+                            <span class="stat-label">Hoàn Thành</span>
+                        </div>
+                    </div>
+                    <a href="requests-repair.html" class="btn btn-link">Xem Chi Tiết →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

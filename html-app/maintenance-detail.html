@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Kế Hoạch Bảo Trì - WMS Bệnh Viện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <header class="top-nav">
+      <div class="top-nav-container">
+        <a href="dashboard.html" class="top-nav-logo">
+          <div class="top-nav-logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <span>WMS Bệnh Viện</span>
+        </a>
+
+        <nav class="top-nav-menu">
+          <a href="equipment.html" class="top-nav-item">Thiết Bị</a>
+          <a href="supplies.html" class="top-nav-item">Vật Tư & Kho</a>
+          <a href="maintenance.html" class="top-nav-item active">Bảo Trì</a>
+          <a href="requests.html" class="top-nav-item">Yêu Cầu</a>
+          <a href="reports.html" class="top-nav-item">Báo Cáo</a>
+        </nav>
+
+        <div class="top-nav-right">
+          <input type="text" placeholder="Tìm kiếm..." class="form-input">
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <nav class="breadcrumb">
+            <a href="dashboard.html">Trang Chủ</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="maintenance.html">Bảo Trì</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current" id="breadcrumb-plan-title">Chi Tiết Kế Hoạch</span>
+          </nav>
+          <h1 id="detail-page-title">Chi Tiết Kế Hoạch Bảo Trì</h1>
+          <p class="text-muted">Xem chi tiết thông tin, lịch trình và trạng thái công tác bảo trì.</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <button class="btn btn-secondary" onclick="window.history.back()">Quay Lại</button>
+          <button class="btn btn-primary" onclick="updatePlanStatus()">Cập Nhật Trạng Thái</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Thông tin kế hoạch</h3>
+          </div>
+          <div class="card-content">
+            <div class="detail-row"><span class="detail-label">Thiết bị</span><span id="detail-device" class="detail-value">Máy Siêu Âm</span></div>
+            <div class="detail-row"><span class="detail-label">Loại bảo trì</span><span id="detail-type" class="detail-value">Phòng Ngừa</span></div>
+            <div class="detail-row"><span class="detail-label">Trạng thái</span><span id="detail-status" class="badge badge-info">Đã Lên Lịch</span></div>
+            <div class="detail-row"><span class="detail-label">Mức độ ưu tiên</span><span id="detail-priority" class="badge badge-warning">Trung Bình</span></div>
+            <div class="detail-row"><span class="detail-label">Kỹ thuật viên</span><span id="detail-technician" class="detail-value">Kỹ Sư Trần</span></div>
+            <div class="detail-row"><span class="detail-label">Ngày lên lịch</span><span id="detail-schedule" class="detail-value">2024-12-20</span></div>
+            <div class="detail-row"><span class="detail-label">Chi phí dự tính</span><span id="detail-cost" class="detail-value detail-value-strong">2.500.000 đ</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Lịch trình</h3>
+          </div>
+          <div class="card-content">
+            <div class="timeline" id="timeline-list">
+              <!-- Dữ liệu sẽ được tạo bởi JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Thông tin chi tiết</h3>
+          </div>
+          <div class="card-content">
+            <div class="detail-row"><span class="detail-label">Ngày tạo kế hoạch</span><span id="detail-created-at" class="detail-value">2024-11-27</span></div>
+            <div class="detail-row"><span class="detail-label">Người tạo</span><span id="detail-created-by" class="detail-value">Admin</span></div>
+            <div class="detail-row"><span class="detail-label">Cập nhật cuối</span><span id="detail-last-update" class="detail-value">2024-11-28</span></div>
+            <div class="form-group">
+              <label class="form-label">Mô tả công việc</label>
+              <p id="detail-description" class="text-sm text-muted">Kiểm tra toàn bộ hệ thống, lau chùi bộ cảm biến, hiệu chuẩn các thông số và báo cáo sự bất thường.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ghi chú</label>
+              <p id="detail-note" class="text-sm text-muted">Chuẩn bị đầy đủ dụng cụ, có mặt trước 30 phút và giữ nguyên hiện trạng ban đầu.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Thông tin xử lý</h3>
+          </div>
+          <div class="card-content">
+            <div class="detail-row"><span class="detail-label">Người phụ trách</span><span id="detail-manager" class="detail-value">Kỹ Sư Trần</span></div>
+            <div class="detail-row"><span class="detail-label">Bộ phận</span><span id="detail-department" class="detail-value">Phòng Kỹ Thuật</span></div>
+            <div class="detail-row"><span class="detail-label">Tiến độ hiện tại</span><span id="detail-progress" class="detail-value">Đang chờ</span></div>
+            <div class="detail-row"><span class="detail-label">Thời gian hoàn thành dự kiến</span><span id="detail-estimated-complete" class="detail-value">2024-12-20</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal Cập Nhật Trạng Thái -->
+    <div class="modal-overlay" id="update-status-modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Cập Nhật Trạng Thái</h3>
+          <button type="button" onclick="closeStatusModal()">✕</button>
+        </div>
+
+        <form id="update-status-form" onsubmit="saveStatusUpdate(event)">
+          <div class="modal-body">
+            <div class="form-group">
+              <label class="form-label">Trạng thái mới</label>
+              <select id="status-select" class="form-input" required>
+                <option value="scheduled">Đã Lên Lịch</option>
+                <option value="in_progress">Đang Thực Hiện</option>
+                <option value="completed">Hoàn Thành</option>
+                <option value="overdue">Quá Hạn</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tiến độ hiện tại</label>
+              <select id="progress-select" class="form-input" required>
+                <option value="Chờ lịch">Chờ lịch</option>
+                <option value="Chuẩn bị">Chuẩn bị</option>
+                <option value="Đang Thực Hiện">Đang Thực Hiện</option>
+                <option value="Hoàn Thành">Hoàn Thành</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ngày hoàn thành dự kiến</label>
+              <input type="date" id="estimated-date-input" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ghi chú cập nhật</label>
+              <textarea id="update-note-input" class="form-input" rows="4" placeholder="Nhập ghi chú về cập nhật..."></textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeStatusModal()">Hủy</button>
+            <button type="submit" class="btn btn-primary">Lưu Cập Nhật</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>© Bệnh viện Đa khoa khu vực miền núi phía Bắc Quảng Nam</p>
+    </footer>
+  </div>
+
+  <script>
+    const maintenancePlans = {
+      ultrasound: {
+        title: 'Máy Siêu Âm',
+        type: 'Phòng Ngừa',
+        status: 'scheduled',
+        priority: 'medium',
+        technician: 'Kỹ Sư Trần',
+        schedule: '2024-12-20',
+        cost: 2500000,
+        createdAt: '2024-11-27',
+        createdBy: 'Admin',
+        lastUpdate: '2024-11-28',
+        description: 'Kiểm tra toàn bộ hệ thống, lau chùi bộ cảm biến, hiệu chuẩn các thông số và báo cáo sự bất thường.',
+        note: 'Chuẩn bị đầy đủ dụng cụ, có mặt trước 30 phút và giữ nguyên hiện trạng ban đầu.',
+        department: 'Phòng Kỹ Thuật',
+        progress: 'Đang chờ',
+        estimatedComplete: '2024-12-20',
+        timeline: [
+          { label: 'Lên lịch', description: '2024-11-27', active: true },
+          { label: 'Chuẩn bị', description: 'Chuẩn bị dụng cụ và nhân sự', active: true },
+          { label: 'Thi công', description: 'Chờ kỹ thuật viên bắt đầu', active: false },
+          { label: 'Hoàn thành', description: 'Dự kiến 2024-12-20', active: false }
+        ]
+      },
+      xray: {
+        title: 'Máy X-Quang',
+        type: 'Sửa Chữa',
+        status: 'overdue',
+        priority: 'high',
+        technician: 'Lê Văn C',
+        schedule: '2024-12-05',
+        cost: 4200000,
+        createdAt: '2024-11-20',
+        createdBy: 'Admin',
+        lastUpdate: '2024-12-05',
+        description: 'Thay thế bộ phận phát tia và kiểm tra hệ thống cách điện.',
+        note: 'Yêu cầu an toàn cách điện nghiêm ngặt.',
+        department: 'Phòng Kỹ Thuật',
+        progress: 'Quá hạn',
+        estimatedComplete: '2024-12-05',
+        timeline: [
+          { label: 'Lên lịch', description: '2024-11-20', active: true },
+          { label: 'Chuẩn bị', description: 'Đã sẵn sàng', active: true },
+          { label: 'Thi công', description: 'Trễ hạn', active: false },
+          { label: 'Hoàn thành', description: 'Chưa hoàn thành', active: false }
+        ]
+      },
+      ecg: {
+        title: 'Máy Điện Tim 12 Kên',
+        type: 'Phòng Ngừa',
+        status: 'in_progress',
+        priority: 'low',
+        technician: 'Phạm Thị D',
+        schedule: '2024-11-28',
+        cost: 1800000,
+        createdAt: '2024-11-15',
+        createdBy: 'Admin',
+        lastUpdate: '2024-11-28',
+        description: 'Kiểm tra các điện cực, điều chỉnh thông số và đảm bảo hoạt động ổn định.',
+        note: 'Theo dõi sau bảo trì trong 24 giờ.',
+        department: 'Phòng Kỹ Thuật',
+        progress: 'Đang Thực Hiện',
+        estimatedComplete: '2024-11-30',
+        timeline: [
+          { label: 'Lên lịch', description: '2024-11-15', active: true },
+          { label: 'Chuẩn bị', description: 'Vật tư đã sẵn sàng', active: true },
+          { label: 'Thi công', description: 'Đang thực hiện', active: true },
+          { label: 'Hoàn thành', description: 'Dự kiến 2024-11-30', active: false }
+        ]
+      },
+      nebulizer: {
+        title: 'Máy Khí Dung Áp Lực Dương',
+        type: 'Phòng Ngừa',
+        status: 'scheduled',
+        priority: 'medium',
+        technician: 'Đặng Văn E',
+        schedule: '2024-12-15',
+        cost: 1600000,
+        createdAt: '2024-11-25',
+        createdBy: 'Admin',
+        lastUpdate: '2024-11-25',
+        description: 'Kiểm tra bình chứa, bộ phận lọc và hiệu chuẩn áp lực.',
+        note: 'Lưu ý kiểm tra van an toàn trước khi vận hành.',
+        department: 'Phòng Kỹ Thuật',
+        progress: 'Đã Lên Lịch',
+        estimatedComplete: '2024-12-15',
+        timeline: [
+          { label: 'Lên lịch', description: '2024-11-25', active: true },
+          { label: 'Chuẩn bị', description: 'Đang hoàn tất', active: true },
+          { label: 'Thi công', description: 'Chưa bắt đầu', active: false },
+          { label: 'Hoàn thành', description: 'Dự kiến 2024-12-15', active: false }
+        ]
+      },
+      ventilator: {
+        title: 'Máy Thở Cơ Học',
+        type: 'Sửa Chữa',
+        status: 'completed',
+        priority: 'high',
+        technician: 'Kỹ Sư Trần',
+        schedule: '2024-12-01',
+        cost: 3200000,
+        createdAt: '2024-11-10',
+        createdBy: 'Admin',
+        lastUpdate: '2024-12-01',
+        description: 'Thay thế bộ lọc, kiểm tra van thở và thử nghiệm hiệu suất.',
+        note: 'Đã hoàn thành và đã bàn giao thiết bị cho bộ phận sử dụng.',
+        department: 'Phòng Kỹ Thuật',
+        progress: 'Hoàn Thành',
+        estimatedComplete: '2024-12-01',
+        timeline: [
+          { label: 'Lên lịch', description: '2024-11-10', active: true },
+          { label: 'Chuẩn bị', description: 'Đã hoàn tất', active: true },
+          { label: 'Thi công', description: 'Hoàn thành', active: true },
+          { label: 'Bàn giao', description: 'Đã chuyển giao thiết bị', active: true }
+        ]
+      }
+    };
+
+    const statusLabels = {
+      scheduled: { text: 'Đã Lên Lịch', class: 'badge badge-info' },
+      in_progress: { text: 'Đang Thực Hiện', class: 'badge badge-warning' },
+      completed: { text: 'Hoàn Thành', class: 'badge badge-success' },
+      overdue: { text: 'Quá Hạn', class: 'badge badge-danger' }
+    };
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('vi-VN').format(value) + ' đ';
+    }
+
+    function formatDate(dateStr) {
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('vi-VN');
+    }
+
+    function getTodayDate() {
+      const today = new Date();
+      return today.toISOString().split('T')[0];
+    }
+
+    let currentPlanId = null;
+    let currentPlan = null;
+
+    function openStatusModal() {
+      const modal = document.getElementById('update-status-modal');
+      const statusSelect = document.getElementById('status-select');
+      const progressSelect = document.getElementById('progress-select');
+      const estimatedDateInput = document.getElementById('estimated-date-input');
+
+      if (currentPlan) {
+        statusSelect.value = currentPlan.status || 'scheduled';
+        progressSelect.value = currentPlan.progress || 'Đã Lên Lịch';
+        estimatedDateInput.value = currentPlan.estimatedComplete || '';
+      }
+
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeStatusModal() {
+      const modal = document.getElementById('update-status-modal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function saveStatusUpdate(event) {
+      event.preventDefault();
+
+      if (!currentPlan) return;
+
+      const newStatus = document.getElementById('status-select').value;
+      const newProgress = document.getElementById('progress-select').value;
+      const newEstimatedComplete = document.getElementById('estimated-date-input').value;
+      const updateNote = document.getElementById('update-note-input').value;
+
+      // Cập nhật dữ liệu kế hoạch
+      currentPlan.status = newStatus;
+      currentPlan.progress = newProgress;
+      currentPlan.estimatedComplete = newEstimatedComplete;
+      currentPlan.lastUpdate = getTodayDate();
+
+      // Ghi chú mới
+      if (updateNote) {
+        const timestamp = new Date().toLocaleDateString('vi-VN');
+        currentPlan.note = (currentPlan.note ? currentPlan.note + '\n---\n' : '') + `[${timestamp}] ${updateNote}`;
+      }
+
+      // Cập nhật giao diện
+      populateDetail(currentPlan);
+
+      // Đóng modal và hiển thị thông báo
+      closeStatusModal();
+      showToast('Cập nhật trạng thái thành công', 'success');
+
+      // Làm sạch form
+      document.getElementById('update-status-form').reset();
+    }
+
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      const bgColor = type === 'success' ? '#22c55e' : '#3b82f6';
+      toast.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: ${bgColor};
+        color: white;
+        padding: 12px 20px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+      `;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function renderTimeline(items) {
+      const timelineList = document.getElementById('timeline-list');
+      timelineList.innerHTML = items.map(item => `
+        <div class="timeline-item ${item.active ? 'active' : ''}">
+          <div class="timeline-marker"></div>
+          <div>
+            <div class="font-semibold">${item.label}</div>
+            <div class="text-sm text-muted">${item.description}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function populateDetail(plan) {
+      document.getElementById('breadcrumb-plan-title').textContent = plan.title;
+      document.getElementById('detail-page-title').textContent = `Chi Tiết ${plan.title}`;
+      document.getElementById('detail-device').textContent = plan.title;
+      document.getElementById('detail-type').textContent = plan.type;
+      const statusEl = document.getElementById('detail-status');
+      const statusData = statusLabels[plan.status] || statusLabels.scheduled;
+      statusEl.textContent = statusData.text;
+      statusEl.className = statusData.class;
+      const priorityEl = document.getElementById('detail-priority');
+      priorityEl.textContent = plan.priority === 'high' ? 'Cao' : plan.priority === 'low' ? 'Thấp' : 'Trung Bình';
+      document.getElementById('detail-technician').textContent = plan.technician;
+      document.getElementById('detail-schedule').textContent = plan.schedule;
+      document.getElementById('detail-cost').textContent = formatCurrency(plan.cost);
+      document.getElementById('detail-created-at').textContent = plan.createdAt;
+      document.getElementById('detail-created-by').textContent = plan.createdBy;
+      document.getElementById('detail-last-update').textContent = plan.lastUpdate;
+      document.getElementById('detail-description').textContent = plan.description;
+      document.getElementById('detail-note').textContent = plan.note;
+      document.getElementById('detail-manager').textContent = plan.technician;
+      document.getElementById('detail-department').textContent = plan.department;
+      document.getElementById('detail-progress').textContent = plan.progress;
+      document.getElementById('detail-estimated-complete').textContent = plan.estimatedComplete;
+      renderTimeline(plan.timeline);
+    }
+
+    function updatePlanStatus() {
+      openStatusModal();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const planId = params.get('id') || 'ultrasound';
+      currentPlanId = planId;
+      currentPlan = JSON.parse(JSON.stringify(maintenancePlans[planId] || maintenancePlans.ultrasound));
+      populateDetail(currentPlan);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vật Tư & Kho - WMS Bệnh Viện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Navigation -->
+    <header class="top-nav">
+      <div class="top-nav-container">
+        <a href="dashboard.html" class="top-nav-logo">
+          <div class="top-nav-logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <span>WMS Benh Vien</span>
+        </a>
+        
+        <nav class="top-nav-menu" id="navMenu">
+          <a href="equipment.html" class="top-nav-item">Thiết Bị</a>
+          <a href="supplies.html" class="top-nav-item active">Vật Tư & Kho</a>
+          <a href="maintenance.html" class="top-nav-item">Bảo Trì</a>
+          <a href="requests.html" class="top-nav-item">Yêu Cầu</a>
+          <a href="reports.html" class="top-nav-item">Báo Cáo</a>
+        </nav>
+        
+        <div class="top-nav-right">
+          <div class="top-nav-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" placeholder="Tìm kiếm...">
+          </div>
+          
+          <div class="dropdown">
+            <button class="top-nav-notification" onclick="toggleDropdown('notificationDropdown')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="badge-dot"></span>
+            </button>
+            <div class="dropdown-menu" id="notificationDropdown">
+              <div class="dropdown-header"><strong>Thông báo</strong></div>
+              <a href="#" class="dropdown-item">
+                <div>
+                  <p class="font-medium">Vật tư sắp hết</p>
+                  <p class="text-xs text-muted">8 loại vật tư cần bổ sung</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          
+          <div class="dropdown">
+            <div class="top-nav-user" onclick="toggleDropdown('userDropdown')">
+              <div class="top-nav-avatar" id="userAvatar">U</div>
+              <div class="top-nav-user-info">
+                <div class="top-nav-user-name" id="userName">Người dùng</div>
+                <div class="top-nav-user-role" id="userRole">Vai trò</div>
+              </div>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <div class="dropdown-header">
+                <p class="font-semibold" id="dropdownUserName">Người dùng</p>
+                <p class="text-xs text-muted" id="dropdownUserEmail">email@hospital.vn</p>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="profile.html" class="dropdown-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Hồ Sơ
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item" onclick="logout()" style="color: var(--danger);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Đăng Xuất
+              </a>
+            </div>
+          </div>
+          
+          <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Vật Tư & Kho</h1>
+          <p class="text-muted">Quản lý tồn kho vật tư y tế</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-outline" onclick="openModal('import-modal')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Nhập Kho
+          </button>
+          <button class="btn btn-outline" onclick="openModal('export-modal')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Xuất Kho
+          </button>
+        </div>
+      </div>
+      
+      <!-- Stats Cards -->
+      <div class="stats-grid mb-4">
+        <div class="stat-card" style="background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%); border: 1px solid #ffd89b;">
+          <div class="stat-header">
+            <div style="display: flex; gap: 12px; width: 100%; align-items: flex-start;">
+              <div class="stat-icon orange" style="margin-top: 2px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div>
+                <span class="stat-title" style="color: #856404;">Sắp Hết Hạn</span>
+                <div class="stat-value" id="expiring-supplies" style="color: #ff9800; font-size: 24px;">3</div>
+                <div style="font-size: 12px; color: #856404;">loại</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card" style="background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%); border: 1px solid #f5c6cb;">
+          <div class="stat-header">
+            <div style="display: flex; gap: 12px; width: 100%; align-items: flex-start;">
+              <div class="stat-icon red" style="margin-top: 2px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="15" y1="9" x2="9" y2="15"/>
+                  <line x1="9" y1="9" x2="15" y2="15"/>
+                </svg>
+              </div>
+              <div>
+                <span class="stat-title" style="color: #721c24;">Hết Hạn</span>
+                <div class="stat-value" id="expired-supplies" style="color: #dc3545; font-size: 24px;">1</div>
+                <div style="font-size: 12px; color: #721c24;">loại</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card" style="background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%); border: 1px solid #bee5eb;">
+          <div class="stat-header">
+            <div style="display: flex; gap: 12px; width: 100%; align-items: flex-start;">
+              <div class="stat-icon" style="background-color: #0c5460; color: white; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-top: 2px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div>
+                <span class="stat-title" style="color: #0c5460;">Dưới Mức Tối Thiểu</span>
+                <div class="stat-value" id="below-minimum-supplies" style="color: #17a2b8; font-size: 24px;">2</div>
+                <div style="font-size: 12px; color: #0c5460;">loại</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Filters -->
+      <div class="card mb-4">
+        <div class="card-content">
+          <div class="flex gap-4">
+            <div class="input-group" style="flex: 1;">
+              <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" class="form-input" placeholder="Tìm kiếm theo tên, SKU..." id="search-supplies">
+            </div>
+            <select class="form-select" style="width: 180px;" id="filter-status">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="normal">Bình thường</option>
+              <option value="warning">Cảnh báo</option>
+              <option value="expired">Hết hạn</option>
+            </select>
+            <select class="form-select" style="width: 180px;" id="filter-category">
+              <option value="all">Tất cả danh mục</option>
+              <option value="Vật Tư Tiêu Hao">Vật Tư Tiêu Hao</option>
+              <option value="Bảo Vệ">Bảo Vệ</option>
+              <option value="Vệ Sinh">Vệ Sinh</option>
+              <option value="Xét Nghiệm">Xét Nghiệm</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Supplies Table -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Danh Sách Vật Tư (<span id="supplies-table-count">0</span>)</h3>
+        </div>
+        <div class="card-content">
+          <div class="table-container">
+            <table class="table" id="supplies-table">
+              <thead>
+                <tr>
+                  <th>Tên Vật Tư</th>
+                  <th>SKU</th>
+                  <th class="text-right">Tồn Kho</th>
+                  <th class="text-right">Mức Tối Thiểu</th>
+                  <th>Danh Mục</th>
+                  <th>Hạn Sử Dụng</th>
+                  <th>Trạng Thái</th>
+                  <th>Hành Động</th>
+                </tr>
+              </thead>
+              <tbody id="supplies-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© Benh vien Da khoa khu vuc mien nui phia Bac Quang Nam</p>
+    </footer>
+  </div>
+  
+  
+  <!-- Import Modal -->
+  <div class="modal-overlay" id="import-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Nhập Kho</h3>
+        <button class="modal-close" onclick="closeModal('import-modal')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="import-form">
+          <div class="form-group">
+            <label class="form-label">Chọn Vật Tư *</label>
+            <select class="form-select" name="supplyId" id="import-supply-select" required>
+              <option value="">Chọn vật tư</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số Lượng Nhập *</label>
+            <input type="number" class="form-input" name="quantity" required min="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ghi Chú</label>
+            <textarea class="form-textarea" name="note" rows="3"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('import-modal')">Hủy</button>
+        <button class="btn btn-primary" onclick="importSupply()">Nhập Kho</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Export Modal -->
+  <div class="modal-overlay" id="export-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Xuất Kho</h3>
+        <button class="modal-close" onclick="closeModal('export-modal')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="export-form">
+          <div class="form-group">
+            <label class="form-label">Chọn Vật Tư *</label>
+            <select class="form-select" name="supplyId" id="export-supply-select" required>
+              <option value="">Chọn vật tư</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số Lượng Xuất *</label>
+            <input type="number" class="form-input" name="quantity" required min="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lý Do Xuất *</label>
+            <select class="form-select" name="reason" id="export-reason" required>
+              <option value="">Chọn lý do</option>
+              <option value="use">Sử dụng cho bệnh nhân</option>
+              <option value="transfer">Chuyển khoa/phòng</option>
+              <option value="dispose">Thanh lý/Hủy</option>
+            </select>
+          </div>
+          <div class="form-group" id="destination-group" style="display: none;">
+            <label class="form-label">Vị Trí Đích (Khoa/Phòng) *</label>
+            <select class="form-select" name="destination" id="export-destination">
+              <option value="">Chọn khoa/phòng</option>
+              <option value="Khoa Ngoại">Khoa Ngoại</option>
+              <option value="Khoa Nội">Khoa Nội</option>
+              <option value="Khoa Sản">Khoa Sản</option>
+              <option value="Khoa Nhi">Khoa Nhi</option>
+              <option value="Khoa Nha">Khoa Nha</option>
+              <option value="Khoa Phục hồi">Khoa Phục hồi</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('export-modal')">Hủy</button>
+        <button class="btn btn-primary" onclick="exportSupply()">Xuất Kho</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentFilters = { status: 'all', category: 'all' };
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      checkAuth();
+      updateUserInfo();
+      renderSuppliesTable();
+      updateStats();
+      populateSupplySelects();
+      
+      document.getElementById('search-supplies').addEventListener('input', function() {
+        renderSuppliesTable(this.value);
+      });
+      
+      document.getElementById('filter-status').addEventListener('change', function() {
+        currentFilters.status = this.value;
+        renderSuppliesTable();
+      });
+      
+      document.getElementById('filter-category').addEventListener('change', function() {
+        currentFilters.category = this.value;
+        renderSuppliesTable();
+      });
+      
+      document.getElementById('export-reason').addEventListener('change', function() {
+        const destinationGroup = document.getElementById('destination-group');
+        if (this.value === 'transfer') {
+          destinationGroup.style.display = 'block';
+        } else {
+          destinationGroup.style.display = 'none';
+        }
+      });
+    });
+    
+    function updateStats() {
+      const now = new Date();
+      const thirtyDaysFromNow = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+      
+      let expiringCount = 0;
+      let expiredCount = 0;
+      let belowMinimumCount = 0;
+      
+      mockSupplies.forEach(supply => {
+        const expiryDate = new Date(supply.expiryDate);
+        
+        // Count expired items
+        if (expiryDate < now) {
+          expiredCount++;
+        }
+        // Count items expiring within 30 days
+        else if (expiryDate <= thirtyDaysFromNow) {
+          expiringCount++;
+        }
+        
+        // Count items below minimum quantity
+        if (supply.quantity < supply.minQuantity) {
+          belowMinimumCount++;
+        }
+      });
+      
+      document.getElementById('expiring-supplies').textContent = expiringCount;
+      document.getElementById('expired-supplies').textContent = expiredCount;
+      document.getElementById('below-minimum-supplies').textContent = belowMinimumCount;
+    }
+    
+    function populateSupplySelects() {
+      const options = mockSupplies.map(s => `<option value="${s.id}">${s.name} (${s.quantity} ${s.unit})</option>`).join('');
+      document.getElementById('import-supply-select').innerHTML = '<option value="">Chọn vật tư</option>' + options;
+      document.getElementById('export-supply-select').innerHTML = '<option value="">Chọn vật tư</option>' + options;
+    }
+    
+    function renderSuppliesTable(searchTerm = '') {
+      let filtered = mockSupplies;
+      
+      if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        filtered = filtered.filter(s => 
+          s.name.toLowerCase().includes(term) || 
+          s.sku.toLowerCase().includes(term)
+        );
+      }
+      
+      if (currentFilters.status !== 'all') {
+        filtered = filtered.filter(s => s.status === currentFilters.status);
+      }
+      if (currentFilters.category !== 'all') {
+        filtered = filtered.filter(s => s.category === currentFilters.category);
+      }
+      
+      const tbody = document.getElementById('supplies-tbody');
+      tbody.innerHTML = filtered.map(supply => `
+        <tr>
+          <td>
+            <div class="font-medium">${supply.name}</div>
+          </td>
+          <td><code>${supply.sku}</code></td>
+          <td style="text-align: right; font-weight: 600;">${supply.quantity}</td>
+          <td style="text-align: right; color: #666;">${supply.minQuantity}</td>
+          <td>${supply.category}</td>
+          <td>${app.formatDate(supply.expiryDate)}</td>
+          <td>${app.getBadgeHtml(supplyStatusConfig, supply.status)}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="viewSupply('${supply.id}')">Chi Tiết</button>
+          </td>
+        </tr>
+      `).join('');
+      
+      document.getElementById('supplies-table-count').textContent = filtered.length;
+    }
+    
+    function addSupply() {
+      const form = document.getElementById('add-supply-form');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      showToast('Them vat tu thanh cong!', 'success');
+      closeModal('add-supply-modal');
+      form.reset();
+    }
+    
+    function importSupply() {
+      showToast('Nhap kho thanh cong!', 'success');
+      closeModal('import-modal');
+    }
+    
+    function exportSupply() {
+      const form = document.getElementById('export-form');
+      const reason = document.getElementById('export-reason').value;
+      const destination = document.getElementById('export-destination').value;
+      
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      
+      if (reason === 'transfer' && !destination) {
+        showToast('Vui lòng chọn vị trí đích khi chuyển khoa/phòng!', 'error');
+        return;
+      }
+      
+      showToast('Xuất kho thành công!', 'success');
+      closeModal('export-modal');
+      form.reset();
+      document.getElementById('destination-group').style.display = 'none';
+    }
+    
+    function viewSupply(id) {
+      const supply = mockSupplies.find(s => s.id === id);
+      if (supply) {
+        window.location.href = 'supply-detail.html?id=' + id;
+      }
+    }
+    
+    function editSupply(id) {
+      alert('Chuc nang chinh sua vat tu ID: ' + id);
+    }
+  </script>
+</body>
+</html>

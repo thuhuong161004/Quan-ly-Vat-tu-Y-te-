@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Thiết Bị - WMS Bệnh Viện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Navigation -->
+    <header class="top-nav">
+      <div class="top-nav-container">
+        <a href="dashboard.html" class="top-nav-logo">
+          <div class="top-nav-logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <span>WMS Bệnh Viện</span>
+        </a>
+        
+        <nav class="top-nav-menu" id="navMenu">
+          <a href="equipment.html" class="top-nav-item active">Thiết Bị</a>
+          <a href="supplies.html" class="top-nav-item">Vật Tư & Kho</a>
+          <a href="maintenance.html" class="top-nav-item">Bảo Trì</a>
+          <a href="requests.html" class="top-nav-item">Yêu Cầu</a>
+          <a href="reports.html" class="top-nav-item">Báo Cáo</a>
+        </nav>
+        
+        <div class="top-nav-right">
+          <div class="top-nav-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" placeholder="Tìm kiếm...">
+          </div>
+          
+          <div class="dropdown">
+            <button class="top-nav-notification" onclick="toggleDropdown('notificationDropdown')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="badge-dot"></span>
+            </button>
+            <div class="dropdown-menu" id="notificationDropdown">
+              <div class="dropdown-header"><strong>Thông báo</strong></div>
+              <a href="#" class="dropdown-item">
+                <div>
+                  <p class="font-medium">Thiết bị cần bảo trì</p>
+                  <p class="text-xs text-muted">Máy X-quang cần bảo trì ngay</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          
+          <div class="dropdown">
+            <div class="top-nav-user" onclick="toggleDropdown('userDropdown')">
+              <div class="top-nav-avatar" id="userAvatar">U</div>
+              <div class="top-nav-user-info">
+                <div class="top-nav-user-name" id="userName">Người dùng</div>
+                <div class="top-nav-user-role" id="userRole">Vai trò</div>
+              </div>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <div class="dropdown-header">
+                <p class="font-semibold" id="dropdownUserName">Người dùng</p>
+                <p class="text-xs text-muted" id="dropdownUserEmail">email@hospital.vn</p>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="profile.html" class="dropdown-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Hồ Sơ
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item" onclick="logout()" style="color: var(--danger);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Đăng Xuất
+              </a>
+            </div>
+          </div>
+          
+          <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Thiết Bị Y Tế</h1>
+          <p class="text-muted">Quản lý toàn bộ thiết bị y tế của bệnh viện</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('add-equipment-modal')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Thêm Thiết Bị
+        </button>
+      </div>
+      
+      <div class="card mb-4 search-panel">
+        <div class="card-content search-panel-content">
+          <div class="search-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" class="form-input" placeholder="Tìm kiếm theo tên, số sê-ri..." id="search-equipment">
+          </div>
+          <button class="btn btn-outline filter-btn" type="button" onclick="toggleFilterPanel()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M7 12h10M10 18h4"/>
+            </svg>
+            Bộ Lọc
+          </button>
+        </div>
+        <div class="filter-panel" id="filterPanel" style="display:none;">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label class="form-label">Trạng thái</label>
+              <select class="form-select" id="filter-status">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Hoạt động</option>
+                <option value="maintenance">Đang bảo trì</option>
+                <option value="damaged">Hư hỏng</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Danh mục</label>
+              <select class="form-select" id="filter-category">
+                <option value="all">Tất cả danh mục</option>
+                <option value="Chan Doan">Chẩn Đoán</option>
+                <option value="Giam Sat">Giám Sát</option>
+                <option value="Ho Tro Song">Hỗ Trợ Sống</option>
+                <option value="Ho Hap">Hô Hấp</option>
+                <option value="Xet Nghiem">Xét Nghiệm</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h3 class="card-title">Danh Sách Thiết Bị (<span id="equipment-table-count">0</span>)</h3>
+        </div>
+        <div class="card-content">
+          <div class="table-container">
+            <table class="table" id="equipment-table">
+              <thead>
+                <tr>
+                  <th>Tên Thiết Bị</th>
+                  <th>Số Sê-ri</th>
+                  <th>Danh Mục</th>
+                  <th>Vị Trí</th>
+                  <th>Trạng Thái</th>
+                  <th>Bảo Trì Cuối</th>
+                  <th>Hành Động</th>
+                </tr>
+              </thead>
+              <tbody id="equipment-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Yêu Cầu Cấp Phát Chờ Xử Lý (<span id="allocation-request-count">0</span>)</h3>
+        </div>
+        <div class="card-content">
+          <div class="table-container">
+            <table class="table" id="allocation-requests-table">
+              <thead>
+                <tr>
+                  <th>Mã Yêu Cầu</th>
+                  <th>Khoa/Phòng</th>
+                  <th>Loại Tài Sản</th>
+                  <th>Số Lượng</th>
+                  <th>Lý Do</th>
+                  <th>Trạng Thái</th>
+                  <th>Hành Động</th>
+                </tr>
+              </thead>
+              <tbody id="allocation-requests-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- Modal Lập Kế Hoạch Bảo Trì -->
+<div class="modal-overlay" id="modal-maintenance-plan">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Lập kế hoạch bảo trì</h3>
+      <button onclick="closePlanModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Thiết bị *</label>
+        <select class="form-input">
+          <option>Chọn thiết bị</option>
+          <option>Máy X-Quang</option>
+          <option>Máy CT Scan</option>
+          <option>Máy Siêu Âm</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Chu kỳ bảo trì *</label>
+        <select class="form-input">
+          <option>Hàng tháng</option>
+          <option>Hàng quý</option>
+          <option>Hàng năm</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Ngày bắt đầu *</label>
+        <input type="date" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label>Nội dung bảo trì *</label>
+        <textarea class="form-input" placeholder="VD: Kiểm tra, lau chùi, hiệu chuẩn..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Ghi chú</label>
+        <textarea class="form-input" placeholder="Ghi chú thêm..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closePlanModal()">Hủy</button>
+      <button class="btn-save" onclick="savePlan()">Lưu</button>
+    </div>
+  </div>
+</div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© Bệnh viện Đa khoa khu vực miền núi phía Bắc Quảng Nam</p>
+    </footer>
+  </div>
+  
+  <!-- Add Equipment Modal -->
+  <div class="modal-overlay" id="add-equipment-modal">
+    <div class="modal" style="max-width: 720px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Thêm mới thiết bị y tế</h3>
+        <button class="modal-close" onclick="closeModal('add-equipment-modal')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="add-equipment-form">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Mã thiết bị *</label>
+              <input type="text" class="form-input" name="assetCode" placeholder="VD: TBYT-001" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tên thiết bị *</label>
+              <input type="text" class="form-input" name="name" placeholder="VD: Máy siêu âm B" required>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Nhóm thiết bị *</label>
+              <select class="form-select" name="category" required>
+                <option value="">Chọn nhóm</option>
+                <option value="Chan Doan">Chẩn Đoán</option>
+                <option value="Giam Sat">Giám Sát</option>
+                <option value="Ho Tro Song">Hỗ Trợ Sống</option>
+                <option value="Ho Hap">Hô Hấp</option>
+                <option value="Xet Nghiem">Xét Nghiệm</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hãng sản xuất *</label>
+              <input type="text" class="form-input" name="manufacturer" placeholder="VD: GE Healthcare" required>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Model</label>
+              <input type="text" class="form-input" name="model" placeholder="VD: S830">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số serial *</label>
+              <input type="text" class="form-input" name="serialNumber" placeholder="VD: SN-123456" required>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Ngày mua *</label>
+              <input type="date" class="form-input" name="purchaseDate" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Khoa/Phòng *</label>
+              <select class="form-select" name="location" required>
+                <option value="">Chọn khoa/phòng</option>
+                <option value="Phong Kham 101">Phòng Khám 101</option>
+                <option value="Phong X-Quang">Phòng X-Quang</option>
+                <option value="Phong CT">Phòng CT</option>
+                <option value="Phong ICU">Phòng ICU</option>
+                <option value="Phong Cap Cuu">Phòng Cấp Cứu</option>
+                <option value="Phong Xet Nghiem">Phòng Xét Nghiệm</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Tình trạng *</label>
+              <select class="form-select" name="status" required>
+                <option value="active">Đang sử dụng</option>
+                <option value="maintenance">Đang bảo trì</option>
+                <option value="damaged">Hư hỏng</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Giá trị (VND)</label>
+              <input type="number" class="form-input" name="value" min="0" placeholder="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ghi chú</label>
+            <textarea class="form-textarea" name="notes" placeholder="Ghi chú thêm..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('add-equipment-modal')">Hủy</button>
+        <button class="btn btn-primary" onclick="addEquipment()">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transfer Equipment Modal -->
+  <div class="modal-overlay" id="transfer-equipment-modal">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Điều chuyển thiết bị</h3>
+        <button class="modal-close" onclick="closeModal('transfer-equipment-modal')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="transfer-equipment-form">
+          <input type="hidden" id="transfer-equipment-id">
+          <div class="form-group">
+            <label class="form-label">Thiết bị</label>
+            <p id="transfer-device-name" class="font-medium"></p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Khoa/Phòng hiện tại</label>
+            <p id="transfer-current-location" class="text-sm text-muted"></p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Chuyển đến Khoa/Phòng *</label>
+            <select class="form-select" id="transfer-new-location" required>
+              <option value="">Chọn khoa/phòng</option>
+              <option value="Phong Kham 101">Phòng Khám 101</option>
+              <option value="Phong X-Quang">Phòng X-Quang</option>
+              <option value="Phong CT">Phòng CT</option>
+              <option value="Phong ICU">Phòng ICU</option>
+              <option value="Phong Cap Cuu">Phòng Cấp Cứu</option>
+              <option value="Phong Xet Nghiem">Phòng Xét Nghiệm</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lý do điều chuyển *</label>
+            <textarea class="form-textarea" id="transfer-reason" rows="4" placeholder="Nhập lý do điều chuyển..." required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('transfer-equipment-modal')">Hủy</button>
+        <button class="btn btn-primary" onclick="submitTransferEquipment()">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Allocation Request Processing Modal -->
+  <div class="modal-overlay" id="allocation-request-modal">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Xử lý yêu cầu cấp phát</h3>
+        <button class="modal-close" onclick="closeModal('allocation-request-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="allocation-request-form">
+          <input type="hidden" id="allocation-request-id">
+          <div class="form-group">
+            <label class="form-label">Mã yêu cầu</label>
+            <p id="allocation-request-code" class="font-medium"></p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Khoa/Phòng</label>
+            <p id="allocation-request-department" class="text-sm text-muted"></p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Loại tài sản</label>
+            <p id="allocation-request-asset" class="text-sm text-muted"></p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="allocation-request-status">Quyết định</label>
+            <select id="allocation-request-status" class="form-select">
+              <option value="approved">Duyệt</option>
+              <option value="rejected">Từ chối</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="allocation-request-note">Ghi chú xử lý</label>
+            <textarea id="allocation-request-note" class="form-textarea" placeholder="Nhập ghi chú..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('allocation-request-modal')">Hủy</button>
+        <button class="btn btn-primary" onclick="submitAllocationRequestDecision()">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Update Modal -->
+  <div class="modal-overlay" id="status-equipment-modal">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Cập nhật tình trạng thiết bị</h3>
+        <button class="modal-close" onclick="closeModal('status-equipment-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="status-equipment-form">
+          <input type="hidden" id="status-equipment-id">
+          <div class="form-group">
+            <label class="form-label">Thiết bị</label>
+            <p id="status-device-name" class="font-medium"></p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="status-select">Tình trạng mới</label>
+            <select id="status-select" class="form-select">
+              <option value="active">Hoạt động</option>
+              <option value="maintenance">Đang bảo trì</option>
+              <option value="damaged">Hỏng</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="status-note">Ghi chú</label>
+            <textarea id="status-note" class="form-textarea" placeholder="Nhập lý do hoặc ghi chú thay đổi"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('status-equipment-modal')">Hủy</button>
+        <button class="btn btn-primary" onclick="submitEquipmentStatus()">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentFilters = { status: 'all', category: 'all' };
+    
+    function toggleFilterPanel() {
+      const panel = document.getElementById('filterPanel');
+      if (!panel) return;
+      panel.style.display = panel.style.display === 'none' || !panel.style.display ? 'block' : 'none';
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      checkAuth();
+      updateUserInfo();
+      renderEquipmentTable();
+      renderAllocationRequests();
+      updateStats();
+      
+      const searchInput = document.getElementById('search-equipment');
+      if (searchInput) {
+        searchInput.addEventListener('input', function() {
+          renderEquipmentTable(this.value);
+        });
+      }
+      
+      const filterStatusEl = document.getElementById('filter-status');
+      if (filterStatusEl) {
+        filterStatusEl.addEventListener('change', function() {
+          currentFilters.status = this.value;
+          renderEquipmentTable();
+        });
+      }
+      
+      const filterCategoryEl = document.getElementById('filter-category');
+      if (filterCategoryEl) {
+        filterCategoryEl.addEventListener('change', function() {
+          currentFilters.category = this.value;
+          renderEquipmentTable();
+        });
+      }
+    });
+    
+    function updateStats() {
+      const totalEl = document.getElementById('total-equipment');
+      const activeEl = document.getElementById('active-equipment');
+      const maintenanceEl = document.getElementById('maintenance-equipment');
+      const damagedEl = document.getElementById('damaged-equipment');
+
+      if (totalEl) totalEl.textContent = mockEquipment.length;
+      if (activeEl) activeEl.textContent = mockEquipment.filter(e => e.status === 'active').length;
+      if (maintenanceEl) maintenanceEl.textContent = mockEquipment.filter(e => e.status === 'maintenance').length;
+      if (damagedEl) damagedEl.textContent = mockEquipment.filter(e => e.status === 'damaged').length;
+    }
+
+    function renderAllocationRequests() {
+      const tbody = document.getElementById('allocation-requests-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = mockAllocationRequests.map(request => `
+        <tr>
+          <td>${request.id}</td>
+          <td>${request.department}</td>
+          <td>${request.assetName}</td>
+          <td>${request.quantity}</td>
+          <td>${request.reason}</td>
+          <td><span class="badge ${request.status === 'pending' ? 'badge-warning' : request.status === 'approved' ? 'badge-success' : 'badge-danger'}">${request.status === 'pending' ? 'Chờ xử lý' : request.status === 'approved' ? 'Đã duyệt' : 'Từ chối'}</span></td>
+          <td><button class="btn btn-primary btn-sm" onclick="handleAllocationRequest('${request.id}')">Xử Lý</button></td>
+        </tr>
+      `).join('');
+
+      const countEl = document.getElementById('allocation-request-count');
+      if (countEl) countEl.textContent = mockAllocationRequests.length;
+    }
+
+    function handleAllocationRequest(requestId) {
+      const request = mockAllocationRequests.find(r => r.id === requestId);
+      if (!request) return;
+
+      document.getElementById('allocation-request-id').value = request.id;
+      document.getElementById('allocation-request-code').textContent = request.id;
+      document.getElementById('allocation-request-department').textContent = request.department;
+      document.getElementById('allocation-request-asset').textContent = request.assetName;
+      document.getElementById('allocation-request-status').value = request.status === 'rejected' ? 'rejected' : 'approved';
+      document.getElementById('allocation-request-note').value = request.handlingNote || '';
+
+      openModal('allocation-request-modal');
+    }
+
+    function submitAllocationRequestDecision() {
+      const requestId = document.getElementById('allocation-request-id')?.value;
+      const newStatus = document.getElementById('allocation-request-status')?.value;
+      const note = document.getElementById('allocation-request-note')?.value.trim();
+      const request = mockAllocationRequests.find(r => r.id === requestId);
+      if (!request) return;
+
+      request.status = newStatus;
+      request.handlingNote = note;
+
+      closeModal('allocation-request-modal');
+      renderAllocationRequests();
+      showToast('Đã xử lý yêu cầu ' + request.id, 'success');
+    }
+    
+    function renderEquipmentTable(searchTerm = '') {
+      let filtered = mockEquipment;
+      
+      if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        filtered = filtered.filter(e => 
+          e.name.toLowerCase().includes(term) || 
+          e.serialNumber.toLowerCase().includes(term)
+        );
+      }
+      
+      if (currentFilters.status !== 'all') {
+        filtered = filtered.filter(e => e.status === currentFilters.status);
+      }
+      if (currentFilters.category !== 'all') {
+        filtered = filtered.filter(e => e.category === currentFilters.category);
+      }
+      
+      const tbody = document.getElementById('equipment-tbody');
+      tbody.innerHTML = filtered.map(equipment => `
+        <tr>
+          <td>
+            <div class="flex items-center gap-3">
+              <div class="stat-icon blue" style="width: 36px; height: 36px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-medium">${equipment.name}</div>
+                <div class="text-sm text-muted">${equipment.assetCode ? equipment.assetCode + ' · ' : ''}${equipment.manufacturer || ''} ${equipment.model || ''}</div>
+              </div>
+            </div>
+          </td>
+          <td><code>${equipment.serialNumber}</code></td>
+          <td>${equipment.category}</td>
+          <td>${equipment.location}</td>
+          <td>${getBadgeHtml(equipmentStatusConfig, equipment.status)}</td>
+          <td>${formatDate(equipment.lastMaintenance)}</td>
+          <td>
+            <div class="flex gap-2">
+              <a class="btn btn-outline btn-sm" href="equipment-detail.html?id=${encodeURIComponent(equipment.id)}" title="Chi tiết">Chi Tiết</a>
+              <button class="btn btn-outline btn-sm" onclick="transferEquipment('${equipment.id}')" title="Điều chuyển">Điều Chuyển</button>
+              <button class="btn btn-outline btn-sm" onclick="viewEquipmentStatus('${equipment.id}')" title="Tình trạng">Tình Trạng</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      
+      document.getElementById('equipment-table-count').textContent = filtered.length;
+    }
+    
+    function transferEquipment(id) {
+      const equipment = mockEquipment.find(e => e.id === id);
+      if (!equipment) return;
+
+      const equipmentIdInput = document.getElementById('transfer-equipment-id');
+      const deviceNameEl = document.getElementById('transfer-device-name');
+      const currentLocationEl = document.getElementById('transfer-current-location');
+      const newLocationSelect = document.getElementById('transfer-new-location');
+      const reasonTextarea = document.getElementById('transfer-reason');
+
+      if (equipmentIdInput) equipmentIdInput.value = equipment.id;
+      if (deviceNameEl) deviceNameEl.textContent = equipment.name;
+      if (currentLocationEl) currentLocationEl.textContent = equipment.location;
+      if (newLocationSelect) newLocationSelect.value = '';
+      if (reasonTextarea) reasonTextarea.value = '';
+
+      openModal('transfer-equipment-modal');
+    }
+
+    function submitTransferEquipment() {
+      const form = document.getElementById('transfer-equipment-form');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const equipmentId = document.getElementById('transfer-equipment-id')?.value;
+      const newLocation = document.getElementById('transfer-new-location')?.value;
+      const reason = document.getElementById('transfer-reason')?.value;
+      const equipment = mockEquipment.find(e => e.id === equipmentId);
+
+      if (!equipment) return;
+      if (!newLocation) return;
+
+      equipment.location = newLocation;
+      equipment.notes = reason ? (equipment.notes ? equipment.notes + ' | ' + reason : reason) : equipment.notes;
+
+      renderEquipmentTable();
+      closeModal('transfer-equipment-modal');
+      showToast('Điều chuyển thiết bị thành công!', 'success');
+    }
+
+    function viewEquipment(id) {
+      window.location.href = 'equipment-detail.html?id=' + encodeURIComponent(id);
+    }
+
+    function viewEquipmentStatus(id) {
+      const equipment = mockEquipment.find(e => e.id === id);
+      if (!equipment) return;
+
+      document.getElementById('status-device-name').textContent = equipment.name;
+      document.getElementById('status-select').value = equipment.status || 'active';
+      document.getElementById('status-note').value = '';
+      document.getElementById('status-equipment-id').value = equipment.id;
+
+      openModal('status-equipment-modal');
+    }
+
+    function submitEquipmentStatus() {
+      const equipmentId = document.getElementById('status-equipment-id')?.value;
+      const newStatus = document.getElementById('status-select')?.value;
+      const note = document.getElementById('status-note')?.value.trim();
+      const equipment = mockEquipment.find(e => e.id === equipmentId);
+      if (!equipment) return;
+
+      equipment.status = newStatus;
+      if (note) {
+        equipment.notes = equipment.notes ? `${equipment.notes} | ${note}` : note;
+      }
+
+      renderEquipmentTable();
+      closeModal('status-equipment-modal');
+      showToast('Cập nhật tình trạng thiết bị thành công', 'success');
+    }
+    
+    function addEquipment() {
+      const form = document.getElementById('add-equipment-form');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      
+      const formData = new FormData(form);
+      const newEquipment = {
+        id: 'EQ' + Date.now(),
+        assetCode: formData.get('assetCode'),
+        name: formData.get('name'),
+        serialNumber: formData.get('serialNumber'),
+        category: formData.get('category'),
+        location: formData.get('location'),
+        manufacturer: formData.get('manufacturer'),
+        model: formData.get('model'),
+        purchaseDate: formData.get('purchaseDate'),
+        warrantyExpiry: formData.get('warrantyExpiry'),
+        status: formData.get('status') || 'active',
+        value: Number(formData.get('value') || 0),
+        notes: formData.get('notes') || '',
+        lastMaintenance: new Date().toISOString().split('T')[0]
+      };
+      
+      mockEquipment.push(newEquipment);
+      closeModal('add-equipment-modal');
+      form.reset();
+      renderEquipmentTable();
+      updateStats();
+      showToast('Thêm thiết bị thành công!', 'success');
+    }
+    
+    function viewEquipment(id) {
+      const equipment = mockEquipment.find(e => e.id === id);
+      if (!equipment) return;
+
+      const statusLabel = equipmentStatusConfig[equipment.status]?.label || equipment.status;
+      document.getElementById('detail-name').textContent = equipment.name || '';
+      document.getElementById('detail-asset-code').textContent = equipment.assetCode || equipment.id || '';
+      document.getElementById('detail-serial').textContent = equipment.serialNumber || '';
+      document.getElementById('detail-category').textContent = equipment.category || '';
+      document.getElementById('detail-status').textContent = statusLabel;
+      document.getElementById('detail-location').textContent = equipment.location || '';
+      document.getElementById('detail-manufacturer').textContent = equipment.manufacturer || '';
+      document.getElementById('detail-model').textContent = equipment.model || '';
+      document.getElementById('detail-purchase-date').textContent = formatDate(equipment.purchaseDate || equipment.lastMaintenance || '');
+      document.getElementById('detail-warranty-expiry').textContent = equipment.warrantyExpiry ? formatDate(equipment.warrantyExpiry) : '-';
+      document.getElementById('detail-value').textContent = equipment.value ? formatCurrency(equipment.value) : '-';
+      document.getElementById('detail-last-maintenance').textContent = equipment.lastMaintenance ? formatDate(equipment.lastMaintenance) : '-';
+      document.getElementById('detail-notes').textContent = equipment.notes || 'Không có ghi chú.';
+
+      openModal('equipment-detail-modal');
+    }
+    
+    function editEquipment(id) {
+      alert('Chức năng chỉnh sửa thiết bị ID: ' + id);
+    }
+  </script>
+</body>
+</html>

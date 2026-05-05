@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 0 0% 98%;
+  --foreground: 0 0% 20%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 20%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 20%;
+  --primary: 156 68% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 156 68% 85%;
+  --secondary-foreground: 0 0% 20%;
+  --muted: 0 0% 92%;
+  --muted-foreground: 0 0% 50%;
+  --accent: 31 100% 56%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 90%;
+  --input: 0 0% 96%;
+  --ring: 156 68% 42%;
+  --chart-1: 156 68% 42%;
+  --chart-2: 0 84% 60%;
+  --chart-3: 31 100% 56%;
+  --chart-4: 200 80% 55%;
+  --chart-5: 142 71% 45%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 0 0% 12%;
+  --foreground: 0 0% 95%;
+  --card: 0 0% 16%;
+  --card-foreground: 0 0% 95%;
+  --popover: 0 0% 16%;
+  --popover-foreground: 0 0% 95%;
+  --primary: 156 68% 48%;
+  --primary-foreground: 0 0% 12%;
+  --secondary: 156 68% 30%;
+  --secondary-foreground: 0 0% 95%;
+  --muted: 0 0% 25%;
+  --muted-foreground: 0 0% 70%;
+  --accent: 31 100% 60%;
+  --accent-foreground: 0 0% 12%;
+  --destructive: 0 84% 65%;
+  --destructive-foreground: 0 0% 12%;
+  --border: 0 0% 22%;
+  --input: 0 0% 22%;
+  --ring: 156 68% 48%;
+  --chart-1: 156 68% 48%;
+  --chart-2: 0 84% 65%;
+  --chart-3: 31 100% 60%;
+  --chart-4: 200 80% 60%;
+  --chart-5: 142 71% 50%;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

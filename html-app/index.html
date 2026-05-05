@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập - WMS Bệnh Viện</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h1 class="login-title">WMS Bệnh Viện</h1>
+          <p class="login-subtitle">Đăng nhập hệ thống</p>
+        </div>
+        
+        <form class="login-form" id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="email" class="form-input" placeholder="admin@hospital.vn" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mật khẩu</label>
+            <input type="password" id="password" class="form-input" placeholder="********" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-full" id="loginBtn">Đăng Nhập</button>
+        </form>
+        
+        <div class="login-footer" style="margin-top: 20px; text-align: center;">
+          <p>Chưa có tài khoản? <a href="register.html" style="color: #2563eb; font-weight: 600; text-decoration: none;">Đăng ký ngay</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Xử lý đăng nhập
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      // Gọi hàm login từ app.js (Giả lập)
+      if (typeof login === "function") {
+          const result = login(email, password);
+          if (result.success) {
+              window.location.href = 'equipment.html';
+          } else {
+              alert(result.message || "Sai thông tin đăng nhập");
+          }
+      } else {
+          // Nếu không có app.js, dùng tạm cái này để test
+          if(email === "admin@hospital.vn") { window.location.href = 'equipment.html'; }
+          else { alert("Vui lòng kiểm tra lại email/mật khẩu"); }
+      }
+    });
+  </script>
+</body>
+</html>

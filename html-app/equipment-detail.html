@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Thiết Bị - WMS Bệnh Viện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <header class="top-nav">
+      <div class="top-nav-container">
+        <a href="dashboard.html" class="top-nav-logo">
+          <div class="top-nav-logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <span>WMS Bệnh Viện</span>
+        </a>
+
+        <nav class="top-nav-menu" id="navMenu">
+          <a href="equipment.html" class="top-nav-item active">Thiết Bị</a>
+          <a href="supplies.html" class="top-nav-item">Vật Tư & Kho</a>
+          <a href="maintenance.html" class="top-nav-item">Bảo Trì</a>
+          <a href="requests.html" class="top-nav-item">Yêu Cầu</a>
+          <a href="reports.html" class="top-nav-item">Báo Cáo</a>
+        </nav>
+
+        <div class="top-nav-right">
+          <div class="top-nav-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" placeholder="Tìm kiếm...">
+          </div>
+          <div class="dropdown">
+            <button class="top-nav-notification" onclick="toggleDropdown('notificationDropdown')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="badge-dot"></span>
+            </button>
+            <div class="dropdown-menu" id="notificationDropdown">
+              <div class="dropdown-header"><strong>Thông báo</strong></div>
+              <a href="#" class="dropdown-item">
+                <div>
+                  <p class="font-medium">Thiết bị cần bảo trì</p>
+                  <p class="text-xs text-muted">Máy X-quang cần bảo trì ngay</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <div class="top-nav-user" onclick="toggleDropdown('userDropdown')">
+              <div class="top-nav-avatar" id="userAvatar">U</div>
+              <div class="top-nav-user-info">
+                <div class="top-nav-user-name" id="userName">Người dùng</div>
+                <div class="top-nav-user-role" id="userRole">Vai trò</div>
+              </div>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <div class="dropdown-header">
+                <p class="font-semibold" id="dropdownUserName">Người dùng</p>
+                <p class="text-xs text-muted" id="dropdownUserEmail">email@hospital.vn</p>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="profile.html" class="dropdown-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Hồ Sơ
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item" onclick="logout()" style="color: var(--danger);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Đăng Xuất
+              </a>
+            </div>
+          </div>
+          <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <nav class="breadcrumb">
+            <a href="dashboard.html">Trang Chủ</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="equipment.html">Thiết Bị</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current" id="breadcrumb-equipment-name">Chi Tiết</span>
+          </nav>
+          <h1 id="detail-page-title">Chi Tiết Thiết Bị</h1>
+          <p class="text-muted">Quản lý thông tin chi tiết thiết bị và lịch sử bảo trì.</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <button class="btn btn-secondary" onclick="window.history.back()">Quay Lại</button>
+          <button class="btn btn-outline" id="edit-detail-button" onclick="toggleEditMode()">Cập Nhật Chi Tiết</button>
+          <button class="btn btn-danger" onclick="confirmDeleteEquipment()">Xóa</button>
+        </div>
+      </div>
+
+      <form id="equipment-detail-form" class="grid grid-cols-2 mb-4">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Thông tin chung</h3>
+          </div>
+          <div class="card-content">
+            <div class="grid gap-4">
+              <div class="form-group">
+                <label class="form-label" for="detail-name">Tên thiết bị</label>
+                <input type="text" id="detail-name" class="form-input" data-field="name" data-editable disabled>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="detail-asset-code">Mã thiết bị</label>
+                <input type="text" id="detail-asset-code" class="form-input" data-field="assetCode" data-editable disabled>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="detail-serial">Số sê-ri</label>
+                <input type="text" id="detail-serial" class="form-input" data-field="serialNumber" data-editable disabled>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="detail-category">Danh mục</label>
+                <input type="text" id="detail-category" class="form-input" data-field="category" data-editable disabled>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="detail-status">Trạng thái</label>
+                <select id="detail-status" class="form-select" data-field="status" data-editable disabled>
+                  <option value="active">Hoạt động</option>
+                  <option value="maintenance">Đang bảo trì</option>
+                  <option value="damaged">Hỏng</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="detail-location">Vị trí</label>
+                <input type="text" id="detail-location" class="form-input" data-field="location" data-editable disabled>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="detail-notes">Ghi chú</label>
+                <textarea id="detail-notes" class="form-textarea" data-field="notes" data-editable disabled></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Thông số kỹ thuật</h3>
+          </div>
+          <div class="card-content">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <div class="form-group">
+                  <label class="form-label" for="detail-manufacturer">Hãng sản xuất</label>
+                  <input type="text" id="detail-manufacturer" class="form-input" data-field="manufacturer" data-editable disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="detail-model">Model</label>
+                  <input type="text" id="detail-model" class="form-input" data-field="model" data-editable disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="detail-power">Công suất</label>
+                  <input type="text" id="detail-power" class="form-input" data-field="power" data-editable disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="detail-frequency">Dải tần</label>
+                  <input type="text" id="detail-frequency" class="form-input" data-field="frequency" data-editable disabled>
+                </div>
+              </div>
+              <div>
+                <div class="form-group">
+                  <label class="form-label" for="detail-dimensions">Kích thước</label>
+                  <input type="text" id="detail-dimensions" class="form-input" data-field="dimensions" data-editable disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="detail-weight">Khối lượng</label>
+                  <input type="text" id="detail-weight" class="form-input" data-field="weight" data-editable disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="detail-usage">Số lượt kiểm tra</label>
+                  <input type="text" id="detail-usage" class="form-input" data-field="usage" data-editable disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="detail-condition">Tình trạng</label>
+                  <input type="text" id="detail-condition" class="form-input" data-field="condition" data-editable disabled>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Giá Trị Tài Sản</h3>
+          </div>
+          <div class="card-content">
+            <div class="font-semibold text-2xl text-success" id="detail-value-large">0 đ</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Thông Tin Mua & Bảo Hành</h3>
+          </div>
+          <div class="card-content">
+            <div class="grid gap-4">
+              <div class="form-group">
+                <label class="form-label" for="detail-purchase-date">Ngày Mua</label>
+                <input type="date" id="detail-purchase-date" class="form-input" data-field="purchaseDate" data-editable disabled>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="detail-warranty-expiry">Hạn Bảo Hành</label>
+                <input type="date" id="detail-warranty-expiry" class="form-input" data-field="warrantyExpiry" data-editable disabled>
+              </div>
+              <div class="detail-row"><span class="detail-label">Chủ Sở Hữu</span><span id="detail-owner" class="detail-value">Bệnh Viện Đa Khoa</span></div>
+              <div class="detail-row"><span class="detail-label">Bảo Trì Cuối</span><span id="detail-last-maintenance" class="detail-value"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Lịch Sử Bảo Trì</h3>
+        </div>
+        <div class="card-content">
+          <div class="table-container">
+            <table class="table" id="maintenance-history-table">
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>Loại Bảo Trì</th>
+                  <th>Kỹ Thuật Viên</th>
+                  <th>Mô Tả</th>
+                  <th>Chi Phí</th>
+                  <th>Trạng Thái</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© Bệnh viện Đa khoa khu vực miền núi phía Bắc Quảng Nam</p>
+    </footer>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentEquipment = null;
+
+    function setFormEditable(editing) {
+      const form = document.getElementById('equipment-detail-form');
+      if (!form) return;
+      form.classList.toggle('editing', editing);
+      form.querySelectorAll('[data-editable]').forEach(field => {
+        field.disabled = !editing;
+      });
+    }
+
+    function populateEquipmentForm(equipment) {
+      if (!equipment) return;
+      const fieldMap = {
+        name: 'detail-name',
+        assetCode: 'detail-asset-code',
+        serialNumber: 'detail-serial',
+        category: 'detail-category',
+        location: 'detail-location',
+        notes: 'detail-notes',
+        manufacturer: 'detail-manufacturer',
+        model: 'detail-model',
+        power: 'detail-power',
+        frequency: 'detail-frequency',
+        dimensions: 'detail-dimensions',
+        weight: 'detail-weight',
+        usage: 'detail-usage',
+        condition: 'detail-condition',
+        purchaseDate: 'detail-purchase-date',
+        warrantyExpiry: 'detail-warranty-expiry'
+      };
+
+      Object.entries(fieldMap).forEach(([key, elementId]) => {
+        const element = document.getElementById(elementId);
+        if (!element) return;
+        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA' || element.tagName === 'SELECT') {
+          element.value = equipment[key] || '';
+        }
+      });
+
+      const statusEl = document.getElementById('detail-status');
+      if (statusEl) {
+        statusEl.value = equipment.status || 'active';
+      }
+
+      const assetCodeEl = document.getElementById('detail-asset-code');
+      if (assetCodeEl && !assetCodeEl.value) {
+        assetCodeEl.value = equipment.assetCode || equipment.id || '';
+      }
+
+      document.getElementById('breadcrumb-equipment-name').textContent = equipment.name;
+      document.getElementById('detail-page-title').textContent = equipment.name;
+      document.getElementById('detail-last-maintenance').textContent = equipment.lastMaintenance ? formatDate(equipment.lastMaintenance) : '-';
+      document.getElementById('detail-value-large').textContent = equipment.value ? formatCurrency(equipment.value) : '0 đ';
+    }
+
+    function toggleEditMode() {
+      const form = document.getElementById('equipment-detail-form');
+      if (!form) return;
+      const editing = form.classList.contains('editing');
+      const editButton = document.getElementById('edit-detail-button');
+
+      if (!editing) {
+        setFormEditable(true);
+        if (editButton) editButton.textContent = 'Lưu Thay Đổi';
+        return;
+      }
+
+      saveEquipmentDetails();
+    }
+
+    function saveEquipmentDetails() {
+      if (!currentEquipment) return;
+      const form = document.getElementById('equipment-detail-form');
+      if (!form) return;
+
+      form.querySelectorAll('[data-editable]').forEach(field => {
+        const key = field.dataset.field;
+        if (!key) return;
+        currentEquipment[key] = field.value.trim();
+      });
+
+      populateEquipmentForm(currentEquipment);
+      setFormEditable(false);
+      const editButton = document.getElementById('edit-detail-button');
+      if (editButton) editButton.textContent = 'Cập Nhật Chi Tiết';
+      showToast('Cập nhật thông tin thiết bị thành công', 'success');
+    }
+
+    function confirmDeleteEquipment() {
+      if (!currentEquipment) return;
+      const confirmed = confirm(`Bạn có chắc muốn xóa thiết bị "${currentEquipment.name}" không?`);
+      if (!confirmed) return;
+
+      const index = mockEquipment.findIndex(item => item.id === currentEquipment.id);
+      if (index !== -1) {
+        mockEquipment.splice(index, 1);
+        showToast('Xóa thiết bị thành công', 'success');
+        setTimeout(() => {
+          window.location.href = 'equipment.html';
+        }, 400);
+      } else {
+        showToast('Không tìm thấy thiết bị để xóa', 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      checkAuth();
+      updateUserInfo();
+
+      const params = new URLSearchParams(window.location.search);
+      const equipmentId = params.get('id');
+      const equipment = mockEquipment.find(item => item.id === equipmentId);
+
+      if (!equipment) {
+        document.querySelector('.main-content').innerHTML = '<div class="card"><div class="card-content"><p>Không tìm thấy thiết bị.</p></div></div>';
+        return;
+      }
+
+      currentEquipment = equipment;
+      populateEquipmentForm(equipment);
+      setFormEditable(false);
+
+      const equipmentMaintenance = mockMaintenancePlans.filter(plan => plan.equipmentId === equipment.id);
+      const tbody = document.getElementById('maintenance-history-table').querySelector('tbody');
+      tbody.innerHTML = equipmentMaintenance.length ? equipmentMaintenance.map(plan => `
+        <tr>
+          <td>${formatDate(plan.scheduledDate)}</td>
+          <td>${plan.maintenanceType === 'preventive' ? 'Định kỳ' : 'Sửa chữa'}</td>
+          <td>${plan.technician}</td>
+          <td>${plan.description}</td>
+          <td>${formatCurrency(plan.estimatedCost || 0)}</td>
+          <td>${plan.status === 'scheduled' ? '<span class="badge badge-info">Đã lên lịch</span>' : plan.status === 'in-progress' ? '<span class="badge badge-warning">Đang thực hiện</span>' : plan.status === 'completed' ? '<span class="badge badge-success">Hoàn thành</span>' : '<span class="badge badge-danger">Quá hạn</span>'}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="6" class="text-sm text-muted">Không có lịch sử bảo trì.</td></tr>';
+    });
+  </script>
+</body>
+</html>

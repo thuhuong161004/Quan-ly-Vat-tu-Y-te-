@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chi tiết vật tư</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body {
+    background: #f5f6f8;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .container {
+    padding: 20px 40px;
+  }
+
+  .back {
+    margin-bottom: 20px;
+    cursor: pointer;
+    color: #555;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .label {
+    font-size: 12px;
+    color: #888;
+    margin-top: 10px;
+  }
+
+  .value {
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #d4edda;
+    color: #28a745;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .right-card {
+    margin-bottom: 20px;
+  }
+
+  .red {
+    color: red;
+    font-weight: 600;
+  }
+
+  .progress {
+    height: 8px;
+    background: #eee;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: #2f6fed;
+    border-radius: 10px;
+  }
+
+  .price {
+    color: green;
+    font-weight: 600;
+    font-size: 18px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="back" onclick="history.back()">← Quay Lại</div>
+
+  <div class="grid">
+
+    <!-- LEFT -->
+    <div>
+
+      <div class="card">
+        <div class="title" id="name"></div>
+
+        <div class="label">MÃ SKU</div>
+        <div class="value" id="sku"></div>
+
+        <div class="label">DANH MỤC</div>
+        <div class="value" id="category"></div>
+
+        <div class="label">ĐƠN VỊ TÍNH</div>
+        <div class="value" id="unit"></div>
+
+        <div class="label">TÌNH TRẠNG</div>
+        <div class="badge" id="status"></div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <div class="title">Tình Trạng Kho</div>
+
+        <div style="display:flex; justify-content:space-between;">
+          <span>Số Lượng Hiện Tại</span>
+          <span id="quantity" style="color:#2f6fed;font-weight:600;"></span>
+        </div>
+
+        <div class="progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div style="font-size:12px;color:#888;margin-top:5px;" id="percentText"></div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <div class="title">Giá</div>
+
+        <div class="label">Giá / <span id="unit2"></span></div>
+        <div class="price" id="price"></div>
+
+        <hr style="margin:15px 0">
+
+        <div class="label">Tổng Giá Trị Kho</div>
+        <div class="value" id="total"></div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+
+      <div class="card right-card">
+        <div class="title">Thông Tin Hết Hạn</div>
+
+        <div style="display:flex; justify-content:space-between;">
+          <div>
+            <div class="label">NGÀY HẾT HẠN</div>
+            <div class="value" id="expiry"></div>
+          </div>
+
+          <div>
+            <div class="label">THỜI GIAN CÒN LẠI</div>
+            <div class="red" id="daysLeft"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card right-card">
+        <div class="title">Vị Trí Lưu Kho</div>
+        <div class="value" id="location"></div>
+      </div>
+
+      <div class="card right-card">
+        <div style="display:flex; justify-content:space-between;">
+          <div class="title">Lịch Sử Cập Nhật Kho</div>
+          
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const s = mockSupplies.find(x => x.id === id);
+
+if (s) {
+  document.getElementById("name").innerText = s.name;
+  document.getElementById("sku").innerText = s.sku;
+  document.getElementById("category").innerText = s.category;
+  document.getElementById("unit").innerText = s.unit;
+  document.getElementById("unit2").innerText = s.unit;
+  document.getElementById("status").innerText = "Bình Thường";
+
+  document.getElementById("expiry").innerText = s.expiryDate;
+  document.getElementById("location").innerText = "Vị trí: " + s.location;
+
+  document.getElementById("quantity").innerText = s.quantity;
+
+  document.getElementById("price").innerText = s.price.toLocaleString() + " đ";
+  document.getElementById("total").innerText = (s.price * s.quantity).toLocaleString() + " đ";
+
+  // progress %
+  const percent = Math.round((s.quantity / s.minQuantity) * 100);
+  document.getElementById("progressBar").style.width = percent + "%";
+  document.getElementById("percentText").innerText = percent + "% so với mức tối thiểu (" + s.minQuantity + ")";
+
+  // days left
+  const now = new Date();
+  const exp = new Date(s.expiryDate);
+  const days = Math.ceil((exp - now) / (1000*60*60*24));
+
+  document.getElementById("daysLeft").innerText =
+    days > 0 ? "Hết hạn " + days + " ngày" : "Đã hết hạn";
+}
+</script>
+
+</body>
+</html>
